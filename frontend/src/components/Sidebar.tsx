@@ -1,0 +1,165 @@
+import {
+  Activity,
+  Boxes,
+  BrainCircuit,
+  ChartNoAxesCombined,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  Database,
+  Gauge,
+  Layers3,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Play,
+  Settings2,
+  Sparkles,
+  X,
+} from 'lucide-react'
+import { motion } from 'framer-motion'
+import type { LucideIcon } from 'lucide-react'
+import type { PageId } from '../types'
+
+interface SidebarProps {
+  activePage: PageId
+  collapsed: boolean
+  mobileOpen: boolean
+  onNavigate: (page: PageId) => void
+  onToggle: () => void
+  onCloseMobile: () => void
+}
+
+interface NavigationItem {
+  id: PageId
+  label: string
+  icon: LucideIcon
+}
+
+const navigation: { label: string; items: NavigationItem[] }[] = [
+  {
+    label: 'WORKSPACE',
+    items: [
+      { id: 'overview', label: 'Overview', icon: Gauge },
+      { id: 'datasets', label: 'Datasets', icon: Database },
+      { id: 'model-studio', label: 'AI Model Studio', icon: Sparkles },
+      { id: 'training-studio', label: 'Training Studio', icon: Play },
+      { id: 'playground', label: 'Prediction Playground', icon: Activity },
+    ],
+  },
+  {
+    label: 'OPERATIONS',
+    items: [
+      { id: 'registry', label: 'Model Registry', icon: Boxes },
+      { id: 'history', label: 'Training History', icon: Clock3 },
+      { id: 'network', label: 'Neural Network', icon: BrainCircuit },
+    ],
+  },
+  {
+    label: 'PLATFORM',
+    items: [
+      { id: 'health', label: 'System Health', icon: ChartNoAxesCombined },
+      { id: 'settings', label: 'Settings', icon: Settings2 },
+    ],
+  },
+]
+
+export function Sidebar({
+  activePage,
+  collapsed,
+  mobileOpen,
+  onNavigate,
+  onToggle,
+  onCloseMobile,
+}: SidebarProps) {
+  return (
+    <>
+      {mobileOpen && (
+        <button
+          aria-label="Close navigation"
+          className="sidebar-backdrop"
+          onClick={onCloseMobile}
+          type="button"
+        />
+      )}
+      <motion.aside
+        animate={{ width: collapsed ? 82 : 256 }}
+        className={`sidebar${collapsed ? ' is-collapsed' : ''}${mobileOpen ? ' is-mobile-open' : ''}`}
+        initial={false}
+        transition={{ duration: 0.22, ease: 'easeInOut' }}
+      >
+        <div className="sidebar-brand">
+          <div className="brand-mark">
+            <BrainCircuit aria-hidden="true" size={21} />
+          </div>
+          <div className="brand-copy">
+            <span className="brand-name">NeuralForge</span>
+            <span className="brand-edition">AI ENGINEERING</span>
+          </div>
+          <button
+            aria-label="Close navigation"
+            className="icon-button mobile-close"
+            onClick={onCloseMobile}
+            type="button"
+          >
+            <X size={18} />
+          </button>
+        </div>
+
+        <button
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="collapse-toggle"
+          onClick={onToggle}
+          type="button"
+        >
+          {collapsed ? <PanelLeftOpen size={17} /> : <PanelLeftClose size={17} />}
+          {!collapsed && <span>Collapse menu</span>}
+          {!collapsed && <ChevronLeft className="collapse-chevron" size={14} />}
+          {collapsed && <ChevronRight className="collapse-chevron" size={14} />}
+        </button>
+
+        <nav aria-label="Main navigation" className="sidebar-nav">
+          {navigation.map((group) => (
+            <div className="nav-group" key={group.label}>
+              {!collapsed && <p className="nav-group-title">{group.label}</p>}
+              {group.items.map(({ id, label, icon: Icon }) => (
+                <button
+                  aria-current={activePage === id ? 'page' : undefined}
+                  aria-label={label}
+                  className={`nav-item${activePage === id ? ' is-active' : ''}`}
+                  key={id}
+                  onClick={() => {
+                    onNavigate(id)
+                    onCloseMobile()
+                  }}
+                  title={collapsed ? label : undefined}
+                  type="button"
+                >
+                  <Icon aria-hidden="true" size={18} strokeWidth={1.8} />
+                  {!collapsed && <span>{label}</span>}
+                  {!collapsed && activePage === id && (
+                    <motion.span
+                      className="nav-active-mark"
+                      layoutId="nav-active-mark"
+                    />
+                  )}
+                </button>
+              ))}
+            </div>
+          ))}
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="sidebar-footer-icon">
+            <Layers3 size={17} />
+          </div>
+          {!collapsed && (
+            <div>
+              <span className="footer-title">Local workspace</span>
+              <span className="footer-subtitle">Models stay on this machine</span>
+            </div>
+          )}
+        </div>
+      </motion.aside>
+    </>
+  )
+}
