@@ -10,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from ai_engine import MLEngine
 from ai_engine.datasets import DatasetValidationError
 from ai_engine.training_jobs import TrainingJobManager
+from backend.vision_api import router as vision_router
 
 logger = logging.getLogger("neuralforge")
 logging.basicConfig(level=logging.INFO)
@@ -88,6 +89,8 @@ def create_app(engine: MLEngine | None = None) -> FastAPI:
         models_dir=PROJECT_ROOT / "models",
     )
     application.state.training_jobs = TrainingJobManager()
+
+    application.include_router(vision_router)
 
     @application.get("/")
     def home() -> dict[str, str]:

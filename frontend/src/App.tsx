@@ -42,6 +42,11 @@ const PredictionPlayground = lazy(() =>
     default: module.PredictionPlayground,
   })),
 )
+const VisionStudio = lazy(() =>
+  import('./components/VisionStudio').then((module) => ({
+    default: module.VisionStudio,
+  })),
+)
 const Settings = lazy(() =>
   import('./components/Settings').then((module) => ({
     default: module.Settings,
@@ -83,6 +88,10 @@ const pageInfo: Record<PageId, { title: string; subtitle: string }> = {
   playground: {
     title: 'Prediction Playground',
     subtitle: 'Run inference against a saved model version',
+  },
+  'vision-studio': {
+    title: 'Vision Studio',
+    subtitle: 'Recognize handwritten digits with your local vision model',
   },
   registry: {
     title: 'Model Registry',
@@ -302,6 +311,7 @@ export default function App() {
                     models={models}
                   />
                 )}
+                {activePage === 'vision-studio' && <VisionStudio api={api} />}
                 {activePage === 'registry' && (
                   <ModelRegistry
                     loading={registryLoading}

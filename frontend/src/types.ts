@@ -13,6 +13,7 @@ export type PageId =
   | 'model-studio'
   | 'training-studio'
   | 'playground'
+  | 'vision-studio'
   | 'registry'
   | 'history'
   | 'network'
@@ -127,6 +128,40 @@ export interface ModelExplanation {
 export interface PredictionResponse {
   model_id: string
   predictions: string[]
+}
+
+export interface VisionStatusResponse {
+  status: string
+  model: string
+  framework: string
+  device: string
+  classes: number
+  input_size: number[]
+  available?: boolean
+  class_names?: string[]
+}
+
+export interface VisionPredictionResponse {
+  model: string
+  filename: string | null
+  prediction: number
+  class_name?: string
+  confidence: number
+  probabilities: Record<string, number>
+}
+
+export interface Cifar10EvaluationResponse {
+  samples: number
+  accuracy: number
+  precision: number
+  recall: number
+  f1_score: number
+  average: 'macro'
+  per_class: Record<
+    string,
+    { precision: number; recall: number; f1_score: number; support: number }
+  >
+  confusion_matrix: number[][]
 }
 
 export interface ApiErrorPayload {

@@ -19,6 +19,10 @@ env/
 *.pkl
 *.joblib
 checkpoints/
+runs/
+models/*_backups/
+datasets/MNIST/
+datasets/cifar-10-python.tar.gz
 
 # Jupyter
 .ipynb_checkpoints/

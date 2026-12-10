@@ -1,0 +1,12 @@
+Artificial intelligence is a branch of computer science.
+Machine learning allows computers to learn from data.
+Deep learning uses artificial neural networks.
+Python is a programming language.
+PyTorch is a deep learning framework.
+A transformer is a neural network architecture.
+Attention helps neural networks process information.
+NeuralForge AI is an artificial intelligence project.
+NeuralForge uses machine learning and deep learning.
+A language model predicts the next token.
+Neural networks learn by minimizing loss.
+Training improves the parameters of a model.

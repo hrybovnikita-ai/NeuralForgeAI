@@ -1,5 +1,6 @@
 import type {
   ApiErrorPayload,
+  Cifar10EvaluationResponse,
   DataRecord,
   DatasetValidationResponse,
   HealthResponse,
@@ -8,6 +9,8 @@ import type {
   PredictionResponse,
   TrainingJob,
   TrainingRequest,
+  VisionPredictionResponse,
+  VisionStatusResponse,
 } from './types'
 
 export class ApiError extends Error {
@@ -102,16 +105,67 @@ export class NeuralForgeApi {
     })
   }
 
+  visionStatus(): Promise<VisionStatusResponse> {
+    return this.request('/api/vision/status')
+  }
+
+  predictVision(file: File): Promise<VisionPredictionResponse> {
+    const body = new FormData()
+    body.append('file', file)
+    return this.request('/api/vision/predict', {
+      method: 'POST',
+      body,
+    })
+  }
+
+  cifar10Status(): Promise<VisionStatusResponse> {
+    return this.request('/api/vision/cifar10/status')
+  }
+
+  predictCifar10(file: File): Promise<VisionPredictionResponse> {
+    const body = new FormData()
+    body.append('file', file)
+    return this.request('/api/vision/cifar10/predict', {
+      method: 'POST',
+      body,
+    })
+  }
+
+  cifar10Evaluation(): Promise<Cifar10EvaluationResponse> {
+    return this.request('/api/vision/cifar10/evaluate')
+  }
+
+  transferStatus(): Promise<VisionStatusResponse> {
+    return this.request('/api/vision/transfer/status')
+  }
+
+  predictTransfer(file: File): Promise<VisionPredictionResponse> {
+    const body = new FormData()
+    body.append('file', file)
+    return this.request('/api/vision/transfer/predict', {
+      method: 'POST',
+      body,
+    })
+  }
+
+  transferEvaluation(): Promise<Cifar10EvaluationResponse> {
+    return this.request('/api/vision/transfer/evaluate')
+  }
+
   private async request<T>(
     path: string,
     init: RequestInit = {},
   ): Promise<T> {
     let response: Response
     try {
+      const isFormData =
+        typeof FormData !== 'undefined' && init.body instanceof FormData
       response = await fetch(`${this.baseUrl}${path}`, {
         ...init,
         headers: {
-          ...(init.body ? { 'Content-Type': 'application/json' } : {}),
+          ...(init.body && !isFormData
+            ? { 'Content-Type': 'application/json' }
+            : {}),
           ...init.headers,
         },
       })

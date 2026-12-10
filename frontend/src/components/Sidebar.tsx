@@ -12,6 +12,7 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   Play,
+  ScanEye,
   Settings2,
   Sparkles,
   X,
@@ -44,6 +45,7 @@ const navigation: { label: string; items: NavigationItem[] }[] = [
       { id: 'model-studio', label: 'AI Model Studio', icon: Sparkles },
       { id: 'training-studio', label: 'Training Studio', icon: Play },
       { id: 'playground', label: 'Prediction Playground', icon: Activity },
+      { id: 'vision-studio', label: 'Vision Studio', icon: ScanEye },
     ],
   },
   {
