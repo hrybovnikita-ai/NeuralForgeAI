@@ -1,11 +1,16 @@
 from __future__ import annotations
 
 import logging
+import sys
 from pathlib import Path
 from typing import Any, Callable, Literal
 
 from fastapi import FastAPI, HTTPException, Request, status
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if __package__ in (None, ""):
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from ai_engine import MLEngine
 from ai_engine.datasets import DatasetValidationError
@@ -14,8 +19,6 @@ from backend.vision_api import router as vision_router
 
 logger = logging.getLogger("neuralforge")
 logging.basicConfig(level=logging.INFO)
-
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 class DatasetRequest(BaseModel):
@@ -213,3 +216,9 @@ def _run_engine(operation: str, action: Callable[[], Any]) -> Any:
 
 
 app = create_app()
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)

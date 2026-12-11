@@ -1,0 +1,30 @@
+{
+  "model": "NeuralForge LLM v2 SFT",
+  "samples": 2,
+  "exact_match": 0.0,
+  "average_f1": 0.0,
+  "average_latency": 0.3135733999999957,
+  "estimated_tokens_per_second": 148.2906394483736,
+  "results": [
+    {
+      "prompt": "Explain deep learning.",
+      "reference": "Deep learning uses neural networks with multiple layers to learn representations from data.",
+      "prediction": "I, I am a a pa is a paon.",
+      "exact_match": 0.0,
+      "f1": 0.0,
+      "latency_seconds": 0.08361399999989771,
+      "output_tokens": 14,
+      "estimated_tokens_per_second": 167.43607529859983
+    },
+    {
+      "prompt": "What is an API?",
+      "reference": "An API defines how software components communicate.",
+      "prediction": "I is a a pmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "exact_match": 0.0,
+      "f1": 0.0,
+      "latency_seconds": 0.5435328000000936,
+      "output_tokens": 79,
+      "estimated_tokens_per_second": 145.34541429695943
+    }
+  ]
+}

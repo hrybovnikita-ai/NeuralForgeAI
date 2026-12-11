@@ -1,0 +1,30 @@
+{
+  "model": "NeuralForge LLM v2 SFT Smoke",
+  "samples": 2,
+  "exact_match": 0.0,
+  "average_f1": 0.0,
+  "average_latency": 0.6120739500000809,
+  "estimated_tokens_per_second": 129.0693714378623,
+  "results": [
+    {
+      "prompt": "Explain deep learning.",
+      "reference": "Deep learning uses neural networks with multiple layers to learn representations from data.",
+      "prediction": "I'll be a cmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "exact_match": 0.0,
+      "f1": 0.0,
+      "latency_seconds": 0.6167537000001175,
+      "output_tokens": 79,
+      "estimated_tokens_per_second": 128.09003010437544
+    },
+    {
+      "prompt": "What is an API?",
+      "reference": "An API defines how software components communicate.",
+      "prediction": "I'll be a cmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm",
+      "exact_match": 0.0,
+      "f1": 0.0,
+      "latency_seconds": 0.6073942000000443,
+      "output_tokens": 79,
+      "estimated_tokens_per_second": 130.06380370440522
+    }
+  ]
+}
