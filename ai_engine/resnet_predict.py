@@ -12,25 +12,13 @@ from PIL import Image, ImageOps
 from torch import Tensor
 
 from ai_engine.resnet_model import ResNetClassifier
-
-
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "models" / "resnet_model.pt"
-CLASS_NAMES = (
-    "airplane",
-    "automobile",
-    "bird",
-    "cat",
-    "deer",
-    "dog",
-    "frog",
-    "horse",
-    "ship",
-    "truck",
+from ai_engine.vision_config import (
+    CIFAR10_CLASS_NAMES as CLASS_NAMES,
+    RESNET_IMAGE_SIZE as IMAGE_SIZE,
+    RESNET_MODEL_PATH as MODEL_PATH,
 )
 MEAN = (0.4914, 0.4822, 0.4465)
 STD = (0.2470, 0.2435, 0.2616)
-IMAGE_SIZE = (32, 32)
 
 
 class ResNetCheckpointError(RuntimeError):

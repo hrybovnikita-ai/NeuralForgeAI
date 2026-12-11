@@ -1,0 +1,12 @@
+{
+  "checkpoint": "D:\\Users\\\u041d\u0438\u043a\u0438\u0442\u0430\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\dolly_upgrade_check_smoke_best.pt",
+  "split": "test",
+  "samples": 292,
+  "loss": 6.999461353774938,
+  "perplexity": 1096.0426201772718,
+  "dataset_fingerprints": {
+    "train": "6c9ef3492012b2adfb8f215fbcbb4013aa2b59e48bb7ec3c3387dec073d84960",
+    "validation": "267fc7c21245db393246bf7e7af0d9232a6d1ed28d21132dc2b7e2d86ad85f71",
+    "test": "7f39580ad7ff5a496da38d5facdf2308c69b7f5ae15e6824b05375dd3fa4fed8"
+  }
+}

@@ -12,25 +12,13 @@ from PIL import Image, ImageOps
 from torch import Tensor
 
 from ai_engine.transfer_model import TransferClassifier
-
-
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "models" / "transfer_model.pt"
-CLASS_NAMES = (
-    "airplane",
-    "automobile",
-    "bird",
-    "cat",
-    "deer",
-    "dog",
-    "frog",
-    "horse",
-    "ship",
-    "truck",
+from ai_engine.vision_config import (
+    CIFAR10_CLASS_NAMES as CLASS_NAMES,
+    TRANSFER_IMAGE_SIZE as IMAGE_SIZE,
+    TRANSFER_MODEL_PATH as MODEL_PATH,
 )
 MEAN = (0.485, 0.456, 0.406)
 STD = (0.229, 0.224, 0.225)
-IMAGE_SIZE = (96, 96)
 
 
 class TransferCheckpointError(RuntimeError):

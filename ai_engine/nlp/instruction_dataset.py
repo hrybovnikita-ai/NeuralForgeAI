@@ -83,19 +83,21 @@ class InstructionDataset(Dataset):
         }
 
 
-def prepare_instruction_datasets(max_length=128):
+def prepare_instruction_datasets(max_length=128, data_dir=DATA_DIR,
+                                 tokenizer_path=TOKENIZER_PATH):
 
     tokenizer = NeuralForgeBPETokenizer()
-    tokenizer.load(TOKENIZER_PATH)
+    tokenizer.load(tokenizer_path)
+    data_dir = Path(data_dir)
 
     train_dataset = InstructionDataset(
-        DATA_DIR / "train.jsonl",
+        data_dir / "train.jsonl",
         tokenizer,
         max_length
     )
 
     val_dataset = InstructionDataset(
-        DATA_DIR / "validation.jsonl",
+        data_dir / "validation.jsonl",
         tokenizer,
         max_length
     )

@@ -1,15 +1,18 @@
 import argparse
 import json
+import math
 import re
 import time
 from collections import Counter
 from pathlib import Path
 import torch
 from ai_engine.nlp.chat_generate import NeuralForgeChat
+from ai_engine.nlp.sft_training import DEFAULT_DATA, TOKENIZER_PATH, fingerprint, evaluate as evaluate_loss
+from ai_engine.nlp.instruction_dataset import InstructionDataset, IGNORE_INDEX
+from torch.utils.data import DataLoader
 
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA_PATH = ROOT / "datasets/instructions/validation.jsonl"
 REPORT_DIR = ROOT / "reports"
 
 
@@ -45,13 +48,30 @@ def f1_score(prediction, reference):
     )
 
 
-def evaluate(smoke=False):
+def evaluate(smoke=False, checkpoint=None, dataset_dir=DEFAULT_DATA,
+             tokenizer_path=TOKENIZER_PATH, batch_size=2, output=None,
+             generation=False):
 
     torch.manual_seed(42)
 
-    chat = NeuralForgeChat(smoke=smoke)
+    chat = NeuralForgeChat(smoke=smoke, checkpoint=checkpoint, tokenizer_path=tokenizer_path)
+    data_path = Path(dataset_dir) / "test.jsonl"
+    output = Path(output) if output else REPORT_DIR / f"{chat.checkpoint_path.stem}_test_evaluation.json"
+    if output.exists():
+        raise FileExistsError(f"Report already exists: {output}")
+    dataset = InstructionDataset(data_path, chat.tokenizer, chat.context_length)
+    loss = evaluate_loss(chat.model, DataLoader(dataset, batch_size=batch_size),
+                         torch.nn.CrossEntropyLoss(ignore_index=IGNORE_INDEX), chat.device)
+    metrics = {"checkpoint": str(chat.checkpoint_path), "split": "test",
+               "dataset_fingerprint": fingerprint(data_path), "samples": len(dataset),
+               "loss": loss, "perplexity": math.exp(min(loss, 100))}
+    if not generation:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(json.dumps(metrics, indent=2), encoding="utf-8")
+        print(json.dumps(metrics, indent=2))
+        return metrics
 
-    with open(DATA_PATH, encoding="utf-8") as file:
+    with open(data_path, encoding="utf-8") as file:
         samples = [
             json.loads(line)
             for line in file
@@ -75,7 +95,8 @@ def evaluate(smoke=False):
             max_new_tokens=80,
             temperature=0.7,
             top_k=1,
-            top_p=1.0
+            top_p=1.0,
+            system=sample.get("system")
         )
 
         elapsed = time.perf_counter() - start
@@ -121,6 +142,7 @@ def evaluate(smoke=False):
     )
 
     report = {
+        **metrics,
         "model": (
             "NeuralForge LLM v2 SFT Smoke"
             if smoke else "NeuralForge LLM v2 SFT"
@@ -144,10 +166,7 @@ def evaluate(smoke=False):
         exist_ok=True
     )
 
-    output = REPORT_DIR / (
-        "chat_smoke_evaluation.json"
-        if smoke else "chat_evaluation.json"
-    )
+    output.parent.mkdir(parents=True, exist_ok=True)
 
     output.write_text(
         json.dumps(report, indent=2, ensure_ascii=False),
@@ -169,6 +188,16 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--checkpoint", type=Path)
+    parser.add_argument("--dataset-dir", type=Path, default=DEFAULT_DATA)
+    parser.add_argument("--tokenizer", type=Path, default=TOKENIZER_PATH)
+    parser.add_argument("--batch-size", type=int, default=2)
+    parser.add_argument("--cpu-threads", type=int, default=4)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--generation", action="store_true", help="Also calculate greedy-generation exact match and F1")
     args = parser.parse_args()
 
-    evaluate(smoke=args.smoke)
+    torch.set_num_threads(args.cpu_threads)
+    evaluate(smoke=args.smoke, checkpoint=args.checkpoint, dataset_dir=args.dataset_dir,
+             tokenizer_path=args.tokenizer, batch_size=args.batch_size,
+             output=args.output, generation=args.generation)

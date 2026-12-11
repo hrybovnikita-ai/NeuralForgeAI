@@ -1,0 +1,8 @@
+{
+  "checkpoint": "models\\dolly_upgrade_check_smoke_best.pt",
+  "split": "test",
+  "dataset_fingerprint": "7f39580ad7ff5a496da38d5facdf2308c69b7f5ae15e6824b05375dd3fa4fed8",
+  "samples": 292,
+  "loss": 6.999461353774938,
+  "perplexity": 1096.0426201772718
+}

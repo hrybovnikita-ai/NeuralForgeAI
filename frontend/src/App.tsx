@@ -17,6 +17,11 @@ const Dashboard = lazy(() =>
     default: module.Dashboard,
   })),
 )
+const ChatStudio = lazy(() =>
+  import('./components/ChatStudio').then((module) => ({
+    default: module.ChatStudio,
+  })),
+)
 const DatasetManager = lazy(() =>
   import('./components/DatasetManager').then((module) => ({
     default: module.DatasetManager,
@@ -69,6 +74,10 @@ const TrainingStudio = lazy(() =>
 )
 
 const pageInfo: Record<PageId, { title: string; subtitle: string }> = {
+  'chat-studio': {
+    title: 'AI Chat Studio',
+    subtitle: 'One conversation space for Gemini, OpenAI, and local models',
+  },
   overview: {
     title: 'Overview',
     subtitle: 'A real-time view of your local AI workspace',
@@ -255,6 +264,19 @@ export default function App() {
             </button>
           </div>
         )}
+        {healthError && (
+          <div className="global-error" role="alert">
+            <AlertCircle size={16} />
+            <span>API health check failed: {healthError}</span>
+            <button
+              disabled={healthLoading}
+              onClick={() => void refreshHealth()}
+              type="button"
+            >
+              Retry connection
+            </button>
+          </div>
+        )}
         <main className="content-area">
           <AnimatePresence mode="wait">
             <motion.div
@@ -281,6 +303,7 @@ export default function App() {
                     registryLoading={registryLoading}
                   />
                 )}
+                {activePage === 'chat-studio' && <ChatStudio api={api} />}
                 {activePage === 'datasets' && (
                   <DatasetManager
                     api={api}

@@ -1,27 +1,25 @@
+from __future__ import annotations
+
 from functools import lru_cache
 from io import BytesIO
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from PIL import Image, UnidentifiedImageError
 
-from ai_engine.mnist_predict import MNISTPredictor
-from ai_engine.resnet_evaluate import evaluate as evaluate_cifar10
-from ai_engine.resnet_predict import (
-    CLASS_NAMES as CIFAR10_CLASSES,
-    IMAGE_SIZE as CIFAR10_IMAGE_SIZE,
-    MODEL_PATH as RESNET_MODEL_PATH,
-    ResNetCheckpointError,
-    ResNetPredictor,
+from ai_engine.vision_config import (
+    CIFAR10_CLASS_NAMES as CIFAR10_CLASSES,
+    RESNET_IMAGE_SIZE as CIFAR10_IMAGE_SIZE,
+    RESNET_MODEL_PATH,
+    TRANSFER_IMAGE_SIZE,
+    TRANSFER_MODEL_PATH,
+    CIFAR10_CLASS_NAMES as TRANSFER_CLASSES,
 )
-from ai_engine.transfer_evaluate import evaluate as evaluate_transfer
-from ai_engine.transfer_predict import (
-    CLASS_NAMES as TRANSFER_CLASSES,
-    IMAGE_SIZE as TRANSFER_IMAGE_SIZE,
-    MODEL_PATH as TRANSFER_MODEL_PATH,
-    TransferCheckpointError,
-    TransferPredictor,
-)
+
+if TYPE_CHECKING:
+    from ai_engine.resnet_predict import ResNetPredictor
+    from ai_engine.transfer_predict import TransferPredictor
 
 
 router = APIRouter(
@@ -32,8 +30,18 @@ router = APIRouter(
 MAX_SIZE = 5 * 1024 * 1024
 
 
+class VisionDependencyError(RuntimeError):
+    pass
+
+
 @lru_cache(maxsize=1)
 def get_predictor():
+    try:
+        from ai_engine.mnist_predict import MNISTPredictor
+    except (ImportError, RuntimeError) as error:
+        raise VisionDependencyError(
+            "Computer-vision dependencies are unavailable in this environment."
+        ) from error
     return MNISTPredictor()
 
 
@@ -41,6 +49,12 @@ def get_predictor():
 def _load_resnet_predictor(
     model_path: str, _checkpoint_size: int, _modified_ns: int
 ) -> ResNetPredictor:
+    try:
+        from ai_engine.resnet_predict import ResNetCheckpointError, ResNetPredictor
+    except (ImportError, RuntimeError) as error:
+        raise VisionDependencyError(
+            "Computer-vision dependencies are unavailable in this environment."
+        ) from error
     checkpoint = Path(model_path)
     current = checkpoint.stat()
     if (current.st_size, current.st_mtime_ns) != (
@@ -66,6 +80,12 @@ def get_resnet_predictor() -> ResNetPredictor:
 def _load_transfer_predictor(
     model_path: str, checkpoint_size: int, modified_ns: int
 ) -> TransferPredictor:
+    try:
+        from ai_engine.transfer_predict import TransferCheckpointError, TransferPredictor
+    except (ImportError, RuntimeError) as error:
+        raise VisionDependencyError(
+            "Computer-vision dependencies are unavailable in this environment."
+        ) from error
     checkpoint = Path(model_path)
     current = checkpoint.stat()
     if (current.st_size, current.st_mtime_ns) != (
@@ -120,7 +140,10 @@ def _validated_image_content(file: UploadFile) -> bytes:
 
 @router.get("/status")
 def vision_status():
-    predictor = get_predictor()
+    try:
+        predictor = get_predictor()
+    except VisionDependencyError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
 
     return {
         "status": "online",
@@ -146,6 +169,8 @@ def predict_image(file: UploadFile = File(...)):
             **result
         }
 
+    except VisionDependencyError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
     except (
         UnidentifiedImageError,
         Image.DecompressionBombError,
@@ -183,7 +208,9 @@ def predict_cifar10_image(file: UploadFile = File(...)):
     content = _validated_image_content(file)
     try:
         result = get_resnet_predictor().predict_image(BytesIO(content))
-    except (FileNotFoundError, ResNetCheckpointError) as error:
+    except VisionDependencyError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (FileNotFoundError, RuntimeError) as error:
         raise HTTPException(
             status_code=503,
             detail="CIFAR-10 ResNet checkpoint is unavailable or still being written.",
@@ -209,8 +236,15 @@ def evaluate_cifar10_model():
             detail="CIFAR-10 ResNet checkpoint is not available yet.",
         )
     try:
+        from ai_engine.resnet_evaluate import evaluate as evaluate_cifar10
+    except (ImportError, RuntimeError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Computer-vision dependencies are unavailable in this environment.",
+        ) from error
+    try:
         return evaluate_cifar10(model_path=RESNET_MODEL_PATH)
-    except (FileNotFoundError, ResNetCheckpointError) as error:
+    except (FileNotFoundError, RuntimeError) as error:
         raise HTTPException(
             status_code=503,
             detail="CIFAR-10 checkpoint or test dataset is unavailable.",
@@ -242,7 +276,9 @@ def predict_transfer_image(file: UploadFile = File(...)):
     content = _validated_image_content(file)
     try:
         result = get_transfer_predictor().predict_image(BytesIO(content))
-    except (FileNotFoundError, TransferCheckpointError) as error:
+    except VisionDependencyError as error:
+        raise HTTPException(status_code=503, detail=str(error)) from error
+    except (FileNotFoundError, RuntimeError) as error:
         raise HTTPException(
             status_code=503,
             detail="MobileNetV3 transfer checkpoint is unavailable or still being written.",
@@ -268,8 +304,15 @@ def evaluate_transfer_model():
             detail="MobileNetV3 transfer checkpoint is not available yet.",
         )
     try:
+        from ai_engine.transfer_evaluate import evaluate as evaluate_transfer
+    except (ImportError, RuntimeError) as error:
+        raise HTTPException(
+            status_code=503,
+            detail="Computer-vision dependencies are unavailable in this environment.",
+        ) from error
+    try:
         return evaluate_transfer(model_path=TRANSFER_MODEL_PATH)
-    except (FileNotFoundError, TransferCheckpointError) as error:
+    except (FileNotFoundError, RuntimeError) as error:
         raise HTTPException(
             status_code=503,
             detail="Transfer checkpoint or CIFAR-10 test dataset is unavailable.",

@@ -19,6 +19,17 @@ function mockBackend() {
         return jsonResponse({ status: 'healthy', ai_engine: 'ready' })
       }
       if (url.endsWith('/api/models')) return jsonResponse([])
+      if (url.endsWith('/api/ai/providers')) {
+        return jsonResponse([
+          { id: 'gemini', configured: true },
+          { id: 'openai', configured: false },
+          { id: 'local', configured: true },
+        ])
+      }
+      if (url.endsWith('/api/ai/providers/gemini/models')) {
+        return jsonResponse(['models/gemini-3-flash-preview'])
+      }
+      if (url.endsWith('/api/ai/usage')) return jsonResponse({})
       if (url.endsWith('/api/vision/status')) {
         return jsonResponse({
           status: 'online',
@@ -200,6 +211,22 @@ describe('NeuralForge frontend', () => {
     ).toBeInTheDocument()
     expect(screen.getByText('API connected')).toBeInTheDocument()
     expect(screen.getByText('No completed runs')).toBeInTheDocument()
+  })
+
+  it('opens Chat Studio with the verified Gemini model selected', async () => {
+    mockBackend()
+    const user = userEvent.setup()
+    render(<App />)
+    await screen.findByText('No models registered yet')
+    await user.click(screen.getByRole('button', { name: 'AI Chat Studio' }))
+
+    expect(await screen.findByText('What are we building today?')).toBeInTheDocument()
+    expect(screen.getByRole('combobox', { name: 'AI provider' })).toHaveValue('gemini')
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: 'AI model' })).toHaveValue(
+        'models/gemini-3-flash-preview',
+      ),
+    )
   })
 
   it('imports a CSV and validates the real dataset request shape', async () => {

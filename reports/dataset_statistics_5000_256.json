@@ -1,0 +1,18 @@
+{
+  "total_samples": 2908,
+  "total_tokens": 398187,
+  "min_tokens": 46,
+  "max_tokens": 257,
+  "average_tokens": 136.93,
+  "median_tokens": 129.0,
+  "categories": {
+    "classification": 635,
+    "open_qa": 1103,
+    "brainstorming": 443,
+    "general_qa": 490,
+    "information_extraction": 40,
+    "summarization": 18,
+    "creative_writing": 106,
+    "closed_qa": 73
+  }
+}

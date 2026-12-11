@@ -33,6 +33,7 @@ import {
   Panel,
   StatusChip,
 } from './ui'
+import { LlmTrainingPanel } from './LlmTrainingPanel'
 
 interface TrainingStudioProps {
   api: NeuralForgeApi
@@ -160,17 +161,18 @@ export function TrainingStudio({
     return (
       <div className="page-stack">
         <PageHeader
-          description="Configure a local training run with the validated dataset and model parameters."
+          description="Monitor local LLM pretrain/SFT and configure tabular model experiments."
           eyebrow="EXPERIMENTS"
           title="Model training studio"
         />
+        <LlmTrainingPanel api={api} />
         <Panel title="Dataset required">
           <EmptyState
             actionLabel="Open dataset manager"
-            description="Import a CSV and validate it with the backend before starting training."
+            description="Import a CSV and validate it with the backend before starting tabular training."
             icon={BrainCircuit}
             onAction={onNavigateToDatasets}
-            title="No active dataset"
+            title="No active dataset for tabular training"
           />
         </Panel>
       </div>
@@ -180,7 +182,7 @@ export function TrainingStudio({
   return (
     <div className="page-stack">
       <PageHeader
-        description="Configure the estimator, evaluation split, and optimization settings."
+        description="Live local LLM telemetry plus tabular estimator configuration."
         eyebrow="EXPERIMENTS"
         title="Model training studio"
         action={
@@ -189,6 +191,7 @@ export function TrainingStudio({
           </StatusChip>
         }
       />
+      <LlmTrainingPanel api={api} />
       <form className="training-layout" onSubmit={(event) => void submit(event)}>
         <Panel
           className="training-config-panel"

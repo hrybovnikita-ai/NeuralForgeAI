@@ -9,6 +9,7 @@ export type Algorithm =
 export type LossFunction = 'cross_entropy' | 'bce_with_logits'
 export type PageId =
   | 'overview'
+  | 'chat-studio'
   | 'datasets'
   | 'model-studio'
   | 'training-studio'
@@ -166,4 +167,94 @@ export interface Cifar10EvaluationResponse {
 
 export interface ApiErrorPayload {
   detail?: string | Array<{ loc?: Array<string | number>; msg?: string }>
+}
+
+export type AIProvider = 'gemini' | 'openai' | 'local'
+
+export interface AIProviderStatus {
+  id: AIProvider
+  configured: boolean
+}
+
+export interface TokenUsage {
+  input_tokens: number | null
+  output_tokens: number | null
+  total_tokens: number | null
+  thoughts_tokens?: number | null
+}
+
+export interface ProviderUsageTotals {
+  requests: number
+  input_tokens: number
+  output_tokens: number
+  thoughts_tokens?: number
+  total_tokens: number
+}
+
+export type AIUsageSnapshot = Partial<Record<AIProvider, ProviderUsageTotals>>
+
+export interface GenerationRequest {
+  provider: AIProvider
+  model: string
+  prompt: string
+  max_tokens: number
+  use_rag?: boolean
+}
+
+export interface RagStatus {
+  documents: number
+  embedding_model: string
+  seeded: boolean
+}
+
+export interface LlmTrainingMetrics {
+  step?: number | null
+  max_steps?: number | null
+  progress?: number | null
+  train_loss?: number | null
+  val_loss?: number | null
+  perplexity?: number | null
+  tokens_per_sec?: number | null
+  eta_sec?: number | null
+  eta_human?: string | null
+  vram_gb?: number | null
+  gpu_utilization_pct?: number | null
+}
+
+export interface LlmCheckpointInfo {
+  path: string
+  absolute: string
+  size_mb: number
+  modified: number
+  step?: number | null
+  best_val_loss?: number | null
+  dataset_fingerprint?: string | null
+  tokenizer_fingerprint?: string | null
+  summary?: Record<string, unknown> | null
+  load_error?: string
+}
+
+export interface LlmTrainingDashboard {
+  gpu: Record<string, unknown>
+  active_training: { active: boolean; processes: Array<Record<string, unknown>> }
+  can_start_gpu_job: boolean
+  runs: Array<{
+    run_id: string
+    metrics: LlmTrainingMetrics
+    history: Array<Record<string, unknown>>
+    summary?: Record<string, unknown> | null
+    live?: Record<string, unknown>
+  }>
+  checkpoints: LlmCheckpointInfo[]
+  corpus?: Record<string, unknown>
+}
+
+export interface GenerationStreamEvent {
+  provider?: AIProvider
+  model?: string
+  type: 'text' | 'snapshot' | 'usage'
+  text?: string
+  usage?: TokenUsage
+  finish_reason?: string | null
+  truncated?: boolean
 }

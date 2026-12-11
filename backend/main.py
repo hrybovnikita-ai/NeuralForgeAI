@@ -15,6 +15,9 @@ if __package__ in (None, ""):
 from ai_engine import MLEngine
 from ai_engine.datasets import DatasetValidationError
 from ai_engine.training_jobs import TrainingJobManager
+from ai_engine.provider_gateway import ProviderGateway
+from backend.ai_api import router as ai_router
+from backend.llm_training_api import router as llm_training_router
 from backend.vision_api import router as vision_router
 
 logger = logging.getLogger("neuralforge")
@@ -81,7 +84,10 @@ class ExplainRequest(BaseModel):
     records: list[dict[str, Any]] = Field(min_length=1, max_length=100)
 
 
-def create_app(engine: MLEngine | None = None) -> FastAPI:
+def create_app(
+    engine: MLEngine | None = None,
+    provider_gateway: ProviderGateway | None = None,
+) -> FastAPI:
     application = FastAPI(
         title="NeuralForge AI",
         description="AI Engineering Platform",
@@ -92,7 +98,11 @@ def create_app(engine: MLEngine | None = None) -> FastAPI:
         models_dir=PROJECT_ROOT / "models",
     )
     application.state.training_jobs = TrainingJobManager()
+    application.state.provider_gateway = provider_gateway or ProviderGateway()
+    application.state.rag_service = None  # lazy via /api/ai/rag*
 
+    application.include_router(ai_router)
+    application.include_router(llm_training_router)
     application.include_router(vision_router)
 
     @application.get("/")

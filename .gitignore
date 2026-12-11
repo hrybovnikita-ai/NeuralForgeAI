@@ -2,9 +2,15 @@
 __pycache__/
 *.pyc
 *.pyo
+*.pyw
+*.egg-info/
+.eggs/
+dist/
+*.egg
 
 # Virtual Environment
 .venv/
+.venv-gpu/
 venv/
 env/
 
@@ -13,16 +19,31 @@ env/
 .env.*
 !.env.example
 
-# AI / Machine Learning
+# AI / Machine Learning weights & run artifacts
 *.pt
 *.pth
+*.bin
+*.safetensors
 *.pkl
 *.joblib
 checkpoints/
 runs/
 models/*_backups/
+models/llm_v3*/
+models/qwen*/
+models/*lora*/
+
+# Large / generated datasets (keep code + tiny seeds only)
 datasets/MNIST/
 datasets/cifar-10-python.tar.gz
+datasets/llm_v3/
+datasets/llm_v3_hq/
+datasets/qwen_instruct/
+datasets/qwen_instruct_expanded/
+datasets/documents/
+datasets/processed/
+datasets/instructions/dolly_5000_256/
+**/memmap/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -37,11 +58,12 @@ build/
 .cache/
 .pytest_cache/
 *.log
+.huggingface/
+.torch/
 
-# IDE
+# IDE / OS
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
+*.code-workspace

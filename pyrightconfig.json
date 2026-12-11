@@ -1,0 +1,9 @@
+{
+  "include": ["ai_engine/openai_engine", "ai_engine/google_engine"],
+  "exclude": [".venv", "models", "datasets", "runs", "**/__pycache__"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.11",
+  "typeCheckingMode": "basic",
+  "executionEnvironments": [{"root": "."}]
+}

@@ -1,0 +1,15 @@
+{"instruction": "Напиши функцию Python для суммы списка.", "response": "def sum_list(xs):\n    return sum(xs)", "language": "ru", "domain": "programming"}
+{"instruction": "Поясни, що таке градієнтний спуск.", "response": "Градієнтний спуск — ітеративний метод мінімізації функції втрат.", "language": "uk", "domain": "mathematics"}
+{"instruction": "Explain binary search in one paragraph.", "response": "Binary search finds a target in a sorted array by repeatedly checking the middle element and discarding half of the search space.", "language": "en", "domain": "programming"}
+{"instruction": "What is the capital of Ukraine?", "response": "Kyiv.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL запит для вибору всіх користувачів.", "response": "SELECT * FROM users;", "language": "uk", "domain": "programming"}
+{"instruction": "Define overfitting.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 7 * 8?", "response": "56", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое RAG в ИИ?", "response": "RAG — генерация с дополненной выборкой: модель отвечает, опираясь на найденные документы.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Explain what a residual connection does in a neural network.", "response": "A residual connection adds the block input to its output so gradients can flow through deep layers more easily.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Решите уравнение x/4 = 3.", "response": "x = 12", "language": "ru", "domain": "mathematics"}
+{"instruction": "Name one benefit of LoRA fine-tuning.", "response": "LoRA trains small adapter weights instead of all model parameters, which saves memory and compute.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Що таке токенізація тексту?", "response": "Токенізація розбиває текст на одиниці (токени), з якими працює мовна модель.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Если в контексте нет ответа, что нужно ответить?", "response": "Нужно сказать, что в предоставленном контексте нет информации.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Якщо в контексті немає відповіді, що слід сказати?", "response": "Слід сказати, що в наданому контексті немає інформації.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Write a Python one-liner to reverse a list named items.", "response": "items[::-1]", "language": "en", "domain": "programming"}

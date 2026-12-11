@@ -33,6 +33,10 @@ tzdata==2026.6
 uvicorn==0.56.0
 httpx2>=2.0,<3
 pytest>=8.0,<10
+tensorboard>=2.18,<3
+openai>=3.66,<4
+google-genai>=3.9,<4
+python-dotenv>=1.0,<2
 xgboost>=2.1,<4
 optuna>=4.0,<5
 mlflow>=2.18,<4

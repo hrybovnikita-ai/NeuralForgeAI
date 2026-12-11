@@ -9,6 +9,7 @@ import {
   Database,
   Gauge,
   Layers3,
+  MessageSquareText,
   PanelLeftClose,
   PanelLeftOpen,
   Play,
@@ -41,6 +42,7 @@ const navigation: { label: string; items: NavigationItem[] }[] = [
     label: 'WORKSPACE',
     items: [
       { id: 'overview', label: 'Overview', icon: Gauge },
+      { id: 'chat-studio', label: 'AI Chat Studio', icon: MessageSquareText },
       { id: 'datasets', label: 'Datasets', icon: Database },
       { id: 'model-studio', label: 'AI Model Studio', icon: Sparkles },
       { id: 'training-studio', label: 'Training Studio', icon: Play },
