@@ -15,6 +15,13 @@ from ai_engine.llm_v3.dataset import MODEL_DIR, ROOT
 router = APIRouter(prefix="/api/llm-training", tags=["LLM Training"])
 
 
+@router.get("/registry")
+def registry() -> list[dict]:
+    from ai_engine.registry import discover
+
+    return discover(ROOT / "models")
+
+
 @router.get("/dashboard")
 def dashboard() -> dict:
     return dashboard_snapshot()
@@ -22,6 +29,8 @@ def dashboard() -> dict:
 
 @router.get("/status")
 def status(run_id: str = "llm_v3") -> dict:
+    if not run_id.isidentifier():
+        raise HTTPException(status_code=400, detail="Invalid run name")
     return run_status(run_id)
 
 
@@ -47,6 +56,9 @@ def verify(checkpoint: str = "models/llm_v3/best.pt") -> dict:
     path = Path(checkpoint)
     if not path.is_absolute():
         path = ROOT / path
+    path = path.resolve()
+    if not path.is_relative_to((ROOT / "models").resolve()) or path.suffix != ".pt":
+        raise HTTPException(status_code=400, detail="Expected a local .pt checkpoint")
     try:
         return {
             "tokenizer": verify_tokenizer_specials(MODEL_DIR / "tokenizer.json"),

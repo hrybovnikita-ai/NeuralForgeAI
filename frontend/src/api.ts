@@ -1,4 +1,21 @@
 import type {
+  RecoveryStatus,
+  CheckpointInfo,
+  CheckpointSummary,
+  ValidationRequest,
+  CheckpointValidationResult,
+  RecoveryRequest,
+  RecoveryPlan,
+  TrainingSession,
+  TrainingSessionSummary,
+  ActiveTrainingSession,
+} from './trainingRecoveryTypes'
+import type {
+  RagEvaluationReport,
+  RagReportIndex,
+} from './ragEvaluationTypes'
+import type { EvaluationReport, EvaluationReportIndex, EvaluationValidation } from './evaluationTypes'
+import type {
   ApiErrorPayload,
   AIProvider,
   AIProviderStatus,
@@ -13,12 +30,24 @@ import type {
   ModelVersion,
   PredictionResponse,
   LlmTrainingDashboard,
+  Citation,
   RagStatus,
   TrainingJob,
   TrainingRequest,
   VisionPredictionResponse,
   VisionStatusResponse,
 } from './types'
+import type {
+  TrainingMonitorStatus,
+  ProcessMonitorResponse,
+  GPUMonitorResponse,
+  TrainingModelsResponse,
+  TrainingMetrics,
+  TrainingETA,
+  TrainingModelSummary,
+  TrainingMonitorSummary,
+} from "./trainingMonitorTypes";
+
 
 const API_REQUEST_TIMEOUT_MS = 12_000
 const MODEL_DISCOVERY_TIMEOUT_MS = 15_000
@@ -69,7 +98,19 @@ function timeoutError(timeoutMs: number): ApiError {
   )
 }
 
+export interface LocalArtifact {
+  path: string
+  family: 'LLM' | 'LoRA' | 'Vision'
+  model: string | null
+  issue: string | null
+  size_mb: number
+}
+
 export class NeuralForgeApi {
+  localArtifacts(): Promise<LocalArtifact[]> {
+    return this.request('/api/llm-training/registry')
+  }
+
   private readonly baseUrl: string
 
   constructor(baseUrl = '') {
@@ -78,6 +119,106 @@ export class NeuralForgeApi {
 
   health(): Promise<HealthResponse> {
     return this.request('/api/health')
+  }
+
+  evaluationReports(): Promise<EvaluationReportIndex> {
+    return this.request('/api/evaluations/reports')
+  }
+
+  evaluationReport(id: string): Promise<EvaluationReport> {
+    return this.request(`/api/evaluations/reports/${encodeURIComponent(id)}`)
+  }
+
+  evaluationValidation(): Promise<EvaluationValidation> {
+    return this.request('/api/evaluations/validation')
+  }
+
+  ragEvaluationReports(): Promise<RagReportIndex> {
+    return this.request('/api/rag-evaluation/reports')
+  }
+
+  ragEvaluationReport(id: string): Promise<RagEvaluationReport> {
+    return this.request(`/api/rag-evaluation/reports/${encodeURIComponent(id)}`)
+  }
+
+  runRagEvaluation(topK = 3): Promise<RagEvaluationReport> {
+    return this.request('/api/rag-evaluation/run', {
+      method: 'POST',
+      body: JSON.stringify({ top_k: topK }),
+    }, 120_000)
+  }
+
+  // Training Recovery API
+  recoveryStatus(): Promise<RecoveryStatus> {
+    return this.request('/api/training-recovery/status')
+  }
+
+  recoveryCheckpoints(): Promise<CheckpointSummary> {
+    return this.request('/api/training-recovery/checkpoints')
+  }
+
+  recoveryLatestCheckpoint(modelName: string): Promise<CheckpointInfo> {
+    return this.request(`/api/training-recovery/checkpoints/${encodeURIComponent(modelName)}/latest`)
+  }
+
+  recoveryValidate(payload: ValidationRequest): Promise<CheckpointValidationResult> {
+    return this.request('/api/training-recovery/validate', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }, 120_000)
+  }
+
+  recoveryCreatePlan(payload: RecoveryRequest): Promise<RecoveryPlan> {
+    return this.request('/api/training-recovery/plan', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }, 120_000)
+  }
+
+  recoverySessions(): Promise<TrainingSessionSummary> {
+    return this.request('/api/training-recovery/sessions')
+  }
+
+  recoveryActiveSession(): Promise<ActiveTrainingSession> {
+    return this.request('/api/training-recovery/sessions/active')
+  }
+
+  recoverySession(sessionId: string): Promise<TrainingSession> {
+    return this.request(`/api/training-recovery/sessions/${encodeURIComponent(sessionId)}`)
+  }
+
+  // Training Monitor API
+  trainingMonitorStatus(): Promise<TrainingMonitorStatus> {
+    return this.request('/api/training-monitor/status')
+  }
+
+  trainingMonitorProcesses(): Promise<ProcessMonitorResponse> {
+    return this.request('/api/training-monitor/processes')
+  }
+
+  trainingMonitorGPU(): Promise<GPUMonitorResponse> {
+    return this.request('/api/training-monitor/gpu')
+  }
+
+  trainingMonitorModels(): Promise<TrainingModelsResponse> {
+    return this.request('/api/training-monitor/models')
+  }
+
+  trainingMonitorMetrics(modelName: string): Promise<TrainingMetrics> {
+    return this.request(`/api/training-monitor/metrics/${encodeURIComponent(modelName)}`)
+  }
+
+  trainingMonitorETA(modelName: string): Promise<TrainingETA> {
+    return this.request(`/api/training-monitor/eta/${encodeURIComponent(modelName)}`)
+  }
+
+  trainingMonitorModel(modelName: string): Promise<TrainingModelSummary> {
+    return this.request(`/api/training-monitor/model/${encodeURIComponent(modelName)}`)
+  }
+
+  trainingMonitorSummary(modelName = 'qwen25_1_5b_lora_v2'): Promise<TrainingMonitorSummary> {
+    const params = new URLSearchParams({ model_name: modelName })
+    return this.request(`/api/training-monitor/summary?${params.toString()}`)
   }
 
   aiProviders(): Promise<AIProviderStatus[]> {
@@ -94,6 +235,20 @@ export class NeuralForgeApi {
 
   aiUsage(): Promise<AIUsageSnapshot> {
     return this.request('/api/ai/usage')
+  }
+
+  uploadKnowledge(file: File): Promise<{ indexed: number }> {
+    const body = new FormData()
+    body.append('file', file)
+    return this.request('/api/ai/rag/upload', { method: 'POST', body }, 300_000)
+  }
+
+  removeKnowledge(id: number): Promise<{ deleted: number }> {
+    return this.request('/api/ai/rag/documents/' + id, { method: 'DELETE' })
+  }
+
+  searchKnowledge(query: string): Promise<{ sources: Citation[] }> {
+    return this.request('/api/ai/rag/search', { method: 'POST', body: JSON.stringify({ query }) }, 30_000)
   }
 
   ragStatus(): Promise<RagStatus> {
@@ -214,7 +369,7 @@ export class NeuralForgeApi {
           typeof parsed !== 'object' ||
           parsed === null ||
           !('type' in parsed) ||
-          !['text', 'snapshot', 'usage'].includes(String(parsed.type))
+          !['text', 'snapshot', 'usage', 'sources'].includes(String(parsed.type))
         ) {
           throw new ApiError(
             'The API returned an unsupported streaming event.',
@@ -231,11 +386,13 @@ export class NeuralForgeApi {
         while (match) {
           dispatch(buffer.slice(0, match.index))
           buffer = buffer.slice(match.index + match[0].length)
+          if (streamCompleted) break
           match = /\r?\n\r?\n/.exec(buffer)
         }
+        if (streamCompleted) break
         if (done) break
       }
-      if (buffer.trim()) dispatch(buffer)
+      if (!streamCompleted && buffer.trim()) dispatch(buffer)
       if (!streamCompleted) {
         throw new ApiError(
           'The response stream ended before generation completed. Retry the request.',
@@ -249,6 +406,7 @@ export class NeuralForgeApi {
       throw new ApiError('The response stream was interrupted. Retry the request.', 0)
     } finally {
       timeout.clear()
+      try { await reader?.cancel() } catch { /* Preserve the original stream error. */ }
       reader?.releaseLock()
     }
   }

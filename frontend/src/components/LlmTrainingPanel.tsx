@@ -32,18 +32,14 @@ function formatNum(value: unknown, digits = 3): string {
 
 export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
   const [dashboard, setDashboard] = useState<LlmTrainingDashboard | null>(null)
+  const [run, setRun] = useState('')
   const [verify, setVerify] = useState<Record<string, unknown> | null>(null)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(true)
 
   const refresh = async () => {
     try {
-      const [dash, verification] = await Promise.all([
-        api.llmTrainingDashboard(),
-        api.llmTrainingVerify('models/llm_v3/best.pt').catch(() => null),
-      ])
-      setDashboard(dash)
-      setVerify(verification)
+      setDashboard(await api.llmTrainingDashboard())
       setError('')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not load LLM training status.')
@@ -69,7 +65,7 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [api])
 
-  const primary = dashboard?.runs?.[0]
+  const primary = dashboard?.runs.find(item => item.run_id === run) ?? dashboard?.runs[0]
   const metrics = primary?.metrics
   const history = useMemo(
     () =>
@@ -89,24 +85,25 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
   )
 
   const gpu = dashboard?.gpu ?? {}
+  const devices = (gpu.devices ?? []) as Array<{ name: string; vram_used_pct: number;
+    vram_free_gb: number; vram_total_gb: number; temperature_c: number | null; utilization_pct: number | null }>
   const active = dashboard?.active_training?.active === true
   const checkpoints: LlmCheckpointInfo[] = dashboard?.checkpoints ?? []
 
   return (
     <div className="page-stack">
       <Panel
-        title="Local LLM training monitor"
+        title="Training Dashboard"
         action={
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
             <StatusChip tone={active ? 'warning' : 'success'}>
-              {active ? 'GPU job active' : 'GPU idle'}
+              {active ? 'GPU job active' : 'No trainer detected'}
             </StatusChip>
             <ActionButton
               icon={RefreshCw}
-              label="Refresh"
               onClick={() => void refresh()}
-              tone="ghost"
-            />
+              variant="quiet"
+            >Refresh</ActionButton>
           </div>
         }
       >
@@ -120,6 +117,25 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
           <p>Loading local training telemetry…</p>
         ) : (
           <>
+            <h3>GPU Resource Manager</h3>
+            {devices.length === 0 && <p>GPU telemetry unavailable</p>}
+            {devices.map((device, index) => (
+              <div className="forge-meter" key={index}>
+                <strong>{device.name}</strong> / {device.utilization_pct ?? '?'}% load / {device.temperature_c ?? '?'} C
+                <p>{device.vram_free_gb} of {device.vram_total_gb} GiB free / {device.vram_used_pct}% used</p>
+                <progress aria-label="VRAM used" max={100} value={device.vram_used_pct} />
+              </div>
+            ))}
+            {dashboard?.active_training.processes.map(job =>
+              <p key={String(job.pid)}>{String(job.kind)} / PID {String(job.pid)}</p>)}
+            <div className="forge-tools">
+              <label>Training run <select className="forge-button" value={primary?.run_id ?? ''}
+                onChange={event => setRun(event.target.value)}>
+                {dashboard?.runs.map(item => <option key={item.run_id}>{item.run_id}</option>)}
+              </select></label>
+              <span>{formatNum(metrics?.tokens_per_sec, 1)} tokens/s</span>
+              <span>Validation loss {formatNum(metrics?.val_loss, 4)}</span>
+            </div>
             <div className="metric-grid">
               <div className="metric-card">
                 <Gauge size={16} />
@@ -135,7 +151,7 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
                 <HardDrive size={16} />
                 <strong>
                   {formatNum(
-                    (gpu.vram_allocated_gb as number | undefined) ?? metrics?.vram_gb,
+                    (gpu.vram_used_gb as number | undefined) ?? metrics?.vram_gb,
                     2,
                   )}{' '}
                   GB
@@ -192,7 +208,7 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
                       yAxisId="left"
                       type="monotone"
                       dataKey="loss"
-                      stroke="var(--accent, #2f6fed)"
+                      stroke="#a855f7"
                       dot={false}
                       name="loss"
                     />
@@ -200,7 +216,7 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
                       yAxisId="right"
                       type="monotone"
                       dataKey="ppl"
-                      stroke="var(--warning, #c27803)"
+                      stroke="#a3e635"
                       dot={false}
                       name="perplexity"
                     />
@@ -256,6 +272,10 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
               <span>COMPATIBILITY</span>
               <span className="divider-line" />
             </div>
+            <button className="forge-button" onClick={() => {
+              void api.llmTrainingVerify('models/llm_v3/best.pt').then(setVerify)
+                .catch(() => setError('Compatibility check failed.'))
+            }}>Verify v3 best checkpoint on CPU</button>
             <p>
               <ShieldCheck size={14} style={{ verticalAlign: 'middle' }} />{' '}
               {verify
@@ -269,12 +289,10 @@ export function LlmTrainingPanel({ api }: LlmTrainingPanelProps) {
                       ?.best_val_loss,
                     4,
                   )}`
-                : 'Verification unavailable'}
+                : 'Full verification has not run'}
             </p>
             <p>
-              Concurrent GPU training is{' '}
-              <strong>{dashboard?.can_start_gpu_job ? 'allowed' : 'blocked'}</strong>
-              . Studio never starts a second GPU job while one is active.
+              GPU availability estimate / <strong>{dashboard?.can_start_gpu_job ? 'capacity available' : 'busy or unknown'}</strong>
             </p>
           </>
         )}

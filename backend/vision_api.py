@@ -140,16 +140,22 @@ def _validated_image_content(file: UploadFile) -> bytes:
 
 @router.get("/status")
 def vision_status():
+    # Status polling must never instantiate a predictor or allocate GPU memory.
     try:
-        predictor = get_predictor()
-    except VisionDependencyError as error:
-        raise HTTPException(status_code=503, detail=str(error)) from error
+        from ai_engine.mnist_predict import MODEL_PATH
+    except (ImportError, RuntimeError) as error:
+        raise HTTPException(status_code=503, detail=(
+            "Computer-vision dependencies are unavailable in this environment."
+        )) from error
+    from ai_engine.registry import check
 
+    available = check(MODEL_PATH) is None
     return {
-        "status": "online",
+        "status": "online" if available else "unavailable",
+        "available": available,
         "model": "NeuralForge CNN v2",
         "framework": "PyTorch",
-        "device": str(predictor.device),
+        "device": "auto",
         "classes": 10,
         "input_size": [28, 28]
     }

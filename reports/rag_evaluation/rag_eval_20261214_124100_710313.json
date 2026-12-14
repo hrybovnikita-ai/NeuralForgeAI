@@ -1,0 +1,213 @@
+{
+  "created_at": "2026-12-14T12:41:00.710313+00:00",
+  "top_k": 3,
+  "summary": {
+    "queries": 9,
+    "precision": 0.3333333333333333,
+    "recall": 1.0,
+    "mrr": 0.8888888888888888,
+    "ndcg": 0.9179843896825461,
+    "hit_rate": 1.0,
+    "avg_latency_ms": 3.851
+  },
+  "languages": {
+    "en": {
+      "queries": 3,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "mrr": 0.8333333333333334,
+      "ndcg": 0.8769765845238192,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 4.051333333333334
+    },
+    "ru": {
+      "queries": 3,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 3.6763333333333335
+    },
+    "uk": {
+      "queries": 3,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "mrr": 0.8333333333333334,
+      "ndcg": 0.8769765845238192,
+      "hit_rate": 1.0,
+      "avg_latency_ms": 3.825333333333333
+    }
+  },
+  "results": [
+    {
+      "id": "en_01",
+      "query": "What is NeuralForge AI?",
+      "language": "en",
+      "expected": [
+        "neuralforge_overview.txt"
+      ],
+      "retrieved": [
+        "neuralforge_overview.txt",
+        "llm_v3.txt",
+        "qwen_lora.txt"
+      ],
+      "latency_ms": 3.496,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "en_02",
+      "query": "How does Qwen LoRA fine-tuning work?",
+      "language": "en",
+      "expected": [
+        "qwen_lora.txt"
+      ],
+      "retrieved": [
+        "neuralforge_overview.txt",
+        "qwen_lora.txt",
+        "llm_v3.txt"
+      ],
+      "latency_ms": 4.306,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg": 0.6309297535714575,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "en_03",
+      "query": "What architecture does NeuralForge LLM v3 use?",
+      "language": "en",
+      "expected": [
+        "llm_v3.txt"
+      ],
+      "retrieved": [
+        "llm_v3.txt",
+        "neuralforge_overview.txt",
+        "qwen_lora.txt"
+      ],
+      "latency_ms": 4.352,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "ru_01",
+      "query": "Что такое NeuralForge AI?",
+      "language": "ru",
+      "expected": [
+        "neuralforge_overview.txt"
+      ],
+      "retrieved": [
+        "neuralforge_overview.txt",
+        "llm_v3.txt"
+      ],
+      "latency_ms": 3.131,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "ru_02",
+      "query": "Как обучается модель Qwen с помощью LoRA?",
+      "language": "ru",
+      "expected": [
+        "qwen_lora.txt"
+      ],
+      "retrieved": [
+        "qwen_lora.txt",
+        "neuralforge_overview.txt",
+        "llm_v3.txt"
+      ],
+      "latency_ms": 4.059,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "ru_03",
+      "query": "Какая архитектура используется в LLM v3?",
+      "language": "ru",
+      "expected": [
+        "llm_v3.txt"
+      ],
+      "retrieved": [
+        "llm_v3.txt",
+        "neuralforge_overview.txt",
+        "qwen_lora.txt"
+      ],
+      "latency_ms": 3.839,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "uk_01",
+      "query": "Що таке NeuralForge AI?",
+      "language": "uk",
+      "expected": [
+        "neuralforge_overview.txt"
+      ],
+      "retrieved": [
+        "neuralforge_overview.txt",
+        "llm_v3.txt"
+      ],
+      "latency_ms": 3.109,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "uk_02",
+      "query": "Як працює навчання Qwen за допомогою LoRA?",
+      "language": "uk",
+      "expected": [
+        "qwen_lora.txt"
+      ],
+      "retrieved": [
+        "neuralforge_overview.txt",
+        "qwen_lora.txt",
+        "llm_v3.txt"
+      ],
+      "latency_ms": 3.307,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg": 0.6309297535714575,
+      "hit_rate": 1.0
+    },
+    {
+      "id": "uk_03",
+      "query": "Яку архітектуру використовує NeuralForge LLM v3?",
+      "language": "uk",
+      "expected": [
+        "llm_v3.txt"
+      ],
+      "retrieved": [
+        "llm_v3.txt",
+        "neuralforge_overview.txt",
+        "qwen_lora.txt"
+      ],
+      "latency_ms": 5.06,
+      "precision": 0.3333333333333333,
+      "recall": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg": 1.0,
+      "hit_rate": 1.0
+    }
+  ]
+}

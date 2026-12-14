@@ -67,3 +67,5 @@ build/
 .DS_Store
 Thumbs.db
 *.code-workspace
+
+/storage/rag_v2/

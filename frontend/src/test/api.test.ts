@@ -13,6 +13,22 @@ function streamingResponse(chunks: string[], status = 200): Response {
 }
 
 describe('NeuralForge API streaming', () => {
+  it('finishes and cancels the reader at done even if the connection stays open', async () => {
+    const cancel = vi.fn()
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('event: done\ndata: {}\n\n'))
+      },
+      cancel,
+    })
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200, body }))
+    await new NeuralForgeApi().streamGeneration(
+      { provider: 'local', model: 'qwen', prompt: 'hello', max_tokens: 4 },
+      new AbortController().signal, vi.fn(),
+    )
+    expect(cancel).toHaveBeenCalledOnce()
+  })
+
   it('times out a pending API request with an actionable error', async () => {
     vi.useFakeTimers()
     vi.stubGlobal(

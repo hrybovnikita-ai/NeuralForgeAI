@@ -41,3 +41,6 @@ xgboost>=2.1,<4
 optuna>=4.0,<5
 mlflow>=2.18,<4
 shap>=0.46,<1
+python-multipart>=0.0.20
+pypdf>=6,<8
+onnxruntime>=1.20,<2

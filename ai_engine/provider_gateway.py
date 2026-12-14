@@ -83,69 +83,32 @@ class LocalProvider:
         self._chat: Any | None = None
         self._chat_key: str | None = None
 
+    def _catalog(self) -> dict[str, tuple[str, Path | None]]:
+        from ai_engine.registry import discover
+
+        catalog: dict[str, tuple[str, Path | None]] = {}
+        for item in discover(self.models_dir):
+            name = item["model"]
+            if not name or item["family"] == "Vision":
+                continue
+            path = self.models_dir / item["path"]
+            if item["family"] == "LoRA":
+                catalog[name] = ("qwen", path.parent)
+            else:
+                catalog[name] = ("v2" if name.startswith("llm_v2") else "v3", path)
+        hub = Path.home() / ".cache" / "huggingface" / "hub"
+        if any(k.startswith("qwen") for k in catalog) or any(hub.glob("models--Qwen--Qwen2.5-1.5B-Instruct*")):
+            catalog["qwen2.5-1.5b-instruct"] = ("qwen", None)
+        return catalog
+
     def list_models(self) -> list[str]:
-        models: list[str] = []
-        tokenizer_path = self.models_dir / "llm_v2_tokenizer.json"
-        if tokenizer_path.is_file():
-            models.extend(
-                sorted(
-                    path.stem
-                    for path in self.models_dir.glob("llm_v2_sft*.pt")
-                    if path.is_file()
-                )
-            )
-
-        v3_best = self.models_dir / "llm_v3" / "best.pt"
-        v3_tok = self.models_dir / "llm_v3" / "tokenizer.json"
-        if v3_best.is_file() and v3_tok.is_file():
-            models.append("llm_v3")
-        for sft_dir in sorted(self.models_dir.glob("llm_v3_sft*")):
-            if (sft_dir / "best.pt").is_file() and v3_tok.is_file():
-                models.append(sft_dir.name)
-
-        qwen_adapter = self.models_dir / "qwen25_1_5b_lora"
-        qwen_smoke = self.models_dir / "qwen25_1_5b_lora_smoke"
-        if (qwen_adapter / "adapter_config.json").is_file() or (
-            qwen_adapter / "train_summary.json"
-        ).is_file():
-            models.append("qwen2.5-1.5b-lora")
-        if (qwen_smoke / "adapter_config.json").is_file() or (
-            qwen_smoke / "train_summary.json"
-        ).is_file():
-            models.append("qwen2.5-1.5b-lora-smoke")
-        # Base Instruct is available whenever transformers can resolve it;
-        # advertise when an adapter folder exists or HF cache marker is present.
-        hf_home = Path.home() / ".cache" / "huggingface" / "hub"
-        qwen_cache = any(hf_home.glob("models--Qwen--Qwen2.5-1.5B-Instruct*"))
-        if qwen_cache or "qwen2.5-1.5b-lora" in models or "qwen2.5-1.5b-lora-smoke" in models:
-            models.append("qwen2.5-1.5b-instruct")
-
-        # De-dupe while preserving order
-        seen: set[str] = set()
-        ordered: list[str] = []
-        for name in models:
-            if name not in seen:
-                seen.add(name)
-                ordered.append(name)
-        return ordered
+        return list(self._catalog())
 
     def _resolve_backend(self, model: str) -> tuple[str, Path | None]:
-        available = self.list_models()
-        if model not in available:
+        entry = self._catalog().get(model)
+        if entry is None:
             raise ValueError(f"Local model '{model}' is not available.")
-        if model.startswith("llm_v2"):
-            return "v2", self.models_dir / f"{model}.pt"
-        if model == "llm_v3":
-            return "v3", self.models_dir / "llm_v3" / "best.pt"
-        if model.startswith("llm_v3_sft"):
-            return "v3", self.models_dir / model / "best.pt"
-        if model == "qwen2.5-1.5b-instruct":
-            return "qwen", None
-        if model == "qwen2.5-1.5b-lora":
-            return "qwen", self.models_dir / "qwen25_1_5b_lora"
-        if model == "qwen2.5-1.5b-lora-smoke":
-            return "qwen", self.models_dir / "qwen25_1_5b_lora_smoke"
-        raise ValueError(f"Unknown local model backend for '{model}'.")
+        return entry
 
     def _get_chat(self, model: str) -> Any:
         backend, path = self._resolve_backend(model)

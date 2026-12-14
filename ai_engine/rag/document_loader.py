@@ -5,7 +5,7 @@ from pathlib import Path
 class DocumentLoader:
 
     SUPPORTED_FORMATS = {
-        ".pdf", ".docx", ".txt", ".csv", ".md"
+        ".pdf", ".docx", ".txt", ".csv", ".md", ".json"
     }
 
     def load(self, file_path):
@@ -22,7 +22,10 @@ class DocumentLoader:
                 f"Unsupported format: {extension}"
             )
 
-        if extension == ".pdf":
+        if extension == ".json":
+            from ai_engine.rag.ingestion import extract
+            text = "\n".join(t for _, t in extract(path.name, path.read_bytes()))
+        elif extension == ".pdf":
             text = self.load_pdf(path)
 
         elif extension == ".docx":
@@ -48,25 +51,10 @@ class DocumentLoader:
     @staticmethod
     def load_pdf(path):
 
-        import fitz
+        from ai_engine.rag.ingestion import extract
+        return "\n\n".join(t for _, t in extract(path.name, path.read_bytes()))
 
-        with fitz.open(path) as document:
-            return "\n\n".join(
-                page.get_text()
-                for page in document
-            )
-
-    @staticmethod
-    def load_docx(path):
-
-        from docx import Document
-
-        document = Document(path)
-
-        return "\n".join(
-            paragraph.text
-            for paragraph in document.paragraphs
-        )
+    load_docx = load_pdf
 
     @staticmethod
     def load_csv(path):

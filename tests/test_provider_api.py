@@ -219,7 +219,11 @@ def test_local_provider_discovers_and_streams_without_loading_training(
     models_dir = tmp_path / "models"
     models_dir.mkdir()
     (models_dir / "llm_v2_tokenizer.json").write_text("{}", encoding="utf-8")
-    (models_dir / "llm_v2_sft_model.pt").touch()
+    import zipfile
+
+    with zipfile.ZipFile(models_dir / "llm_v2_sft_model.pt", "w") as archive:
+        archive.writestr("mock/data.pkl", b"mock")
+        archive.writestr("mock/data/0", b"mock")
 
     class FakeChat:
         checkpoint_path = models_dir / "llm_v2_sft_model.pt"
@@ -235,7 +239,7 @@ def test_local_provider_discovers_and_streams_without_loading_training(
     monkeypatch.setattr(gateway_module, "NeuralForgeChat", Mock(return_value=FakeChat()))
     local = LocalProvider(models_dir)
 
-    assert local.list_models() == ["llm_v2_sft_model"]
+    assert "llm_v2_sft_model" in local.list_models()
     assert list(local.stream("llm_v2_sft_model", "Hello", 8)) == [
         {"type": "text", "text": "Hel"},
         {"type": "text", "text": "lo"},

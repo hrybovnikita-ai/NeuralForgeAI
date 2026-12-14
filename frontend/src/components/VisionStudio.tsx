@@ -40,6 +40,7 @@ const CIFAR10_CLASSES = [
 type VisionTask = 'mnist' | 'cifar10' | 'transfer'
 
 interface VisionStudioProps {
+  initialTask?: VisionTask
   api: NeuralForgeApi
 }
 
@@ -63,7 +64,7 @@ function probabilityFor(
   return Number.isFinite(probability) ? Math.max(0, probability) : 0
 }
 
-export function VisionStudio({ api }: VisionStudioProps) {
+export function VisionStudio({ api, initialTask }: VisionStudioProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const previewUrlRef = useRef('')
@@ -71,7 +72,7 @@ export function VisionStudio({ api }: VisionStudioProps) {
   const hasPaintedRef = useRef(false)
   const historyIdRef = useRef(0)
   const statusRequestIdRef = useRef(0)
-  const [visionTask, setVisionTask] = useState<VisionTask>('mnist')
+  const [visionTask, setVisionTask] = useState<VisionTask>(initialTask ?? 'mnist')
   const [status, setStatus] = useState<VisionStatusResponse | null>(null)
   const [statusLoading, setStatusLoading] = useState(true)
   const [statusError, setStatusError] = useState('')
@@ -293,7 +294,7 @@ export function VisionStudio({ api }: VisionStudioProps) {
 
   const isClassificationTask = visionTask !== 'mnist'
   const modelUnavailable =
-    isClassificationTask && status?.available === false
+    status?.available === false
   const probabilityLabels =
     isClassificationTask
       ? status?.class_names ?? CIFAR10_CLASSES

@@ -8,12 +8,17 @@ export type Algorithm =
   | 'autoencoder'
 export type LossFunction = 'cross_entropy' | 'bce_with_logits'
 export type PageId =
+  | 'evaluation'
+  | 'rag-evaluation'
   | 'overview'
   | 'chat-studio'
+  | 'knowledge'
   | 'datasets'
   | 'model-studio'
   | 'training-studio'
   | 'playground'
+  | 'training-recovery'
+  | 'training-monitor'
   | 'vision-studio'
   | 'registry'
   | 'history'
@@ -201,7 +206,18 @@ export interface GenerationRequest {
   use_rag?: boolean
 }
 
+export interface Citation {
+  id: number
+  document_id: number
+  source: string
+  location: string
+  score: number
+  text: string
+}
+
 export interface RagStatus {
+  chunks: number
+  items: Array<{ id: number; source: string; created: string; characters: number; chunks: number }>
   documents: number
   embedding_model: string
   seeded: boolean
@@ -252,7 +268,8 @@ export interface LlmTrainingDashboard {
 export interface GenerationStreamEvent {
   provider?: AIProvider
   model?: string
-  type: 'text' | 'snapshot' | 'usage'
+  type: 'text' | 'snapshot' | 'usage' | 'sources'
+  sources?: Citation[]
   text?: string
   usage?: TokenUsage
   finish_reason?: string | null

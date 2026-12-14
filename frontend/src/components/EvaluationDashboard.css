@@ -1,0 +1,15 @@
+.evaluation-dashboard { display: grid; gap: 1.25rem; min-width: 0; }
+.evaluation-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.evaluation-dashboard button, .evaluation-dashboard select { padding: .7rem 1rem; border: 1px solid #655279; border-radius: .65rem; background: #21172c; color: #f4efff; max-width: 100%; }
+.evaluation-dashboard button:disabled { opacity: .6; }
+.evaluation-dashboard button:focus-visible, .evaluation-dashboard select:focus-visible, .evaluation-table:focus-visible { outline: 2px solid #c29aff; outline-offset: 3px; }
+.evaluation-notice, .evaluation-panel { border: 1px solid #493957; background: #15111c; border-radius: .8rem; padding: 1rem; }
+.evaluation-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; }
+.evaluation-cards article { min-width: 0; overflow-wrap: anywhere; }
+.evaluation-table { overflow-x: auto; border: 1px solid #493957; border-radius: .8rem; }
+.evaluation-table table { border-collapse: collapse; width: 100%; min-width: 950px; }
+.evaluation-table caption { text-align: left; padding: 1rem; }
+.evaluation-table th, .evaluation-table td { padding: .9rem; text-align: left; border-bottom: 1px solid #392e43; }
+.evaluation-dashboard [role="alert"] { color: #ffaaaa; }
+.evaluation-hash { overflow-wrap: anywhere; }
+@media (max-width: 600px) { .evaluation-dashboard label, .evaluation-dashboard select { display: block; width: 100%; } .evaluation-heading button { width: 100%; } }

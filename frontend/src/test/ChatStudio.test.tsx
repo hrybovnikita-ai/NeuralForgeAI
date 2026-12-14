@@ -46,6 +46,15 @@ describe('AI Chat Studio', () => {
     Reflect.deleteProperty(navigator, 'clipboard')
   })
 
+  it('opens the registry selection without starting inference', async () => {
+    const api = createApi()
+    const stream = vi.spyOn(api, 'streamGeneration')
+    render(<ChatStudio api={api} initialModel="llm_v2_sft_model" />)
+    await waitFor(() => expect(screen.getByLabelText('AI model')).toHaveValue('llm_v2_sft_model'))
+    expect(screen.getByLabelText('Previous turns')).toHaveValue('0')
+    expect(stream).not.toHaveBeenCalled()
+  })
+
   it('selects the verified Gemini default, streams Markdown, saves history, and regenerates', async () => {
     const api = createApi()
     const responses = [

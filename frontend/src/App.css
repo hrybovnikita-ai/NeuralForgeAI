@@ -2526,3 +2526,14 @@
   height: 190px;
   margin-top: 15px;
 }
+
+.forge-tools,.forge-row {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.forge-list {max-height:430px;overflow:auto}
+.forge-row,.forge-meter {background:#14111f;color:#f3eefb;border:1px solid #322642;border-radius:16px;padding:16px;margin:8px 0}
+.forge-row div {flex:1;min-width:140px;overflow-wrap:anywhere}
+.forge-row small {display:block;color:#beb6cb;margin-top:5px}
+.forge-row b,.forge-meter strong {color:#a3e635}
+.forge-button {color:#f5edff;background:#28193c;border:1px solid #704399;border-radius:12px;padding:9px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+.forge-button:hover,.forge-button[aria-pressed=true] {background:#512084;border-color:#a855f7}
+.forge-meter progress {width:100%;accent-color:#a855f7;display:block;margin-top:10px}
+.chat-controls {flex-wrap:wrap}

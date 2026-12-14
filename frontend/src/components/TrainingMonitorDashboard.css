@@ -1,0 +1,751 @@
+/* ==========================================
+   NeuralForge AI — Training Monitor v1.0
+   ========================================== */
+
+.training-monitor-dashboard {
+  --tm-bg: #0a0a0a;
+  --tm-surface: #141414;
+  --tm-surface-hover: #1b1b1b;
+  --tm-border: #292929;
+  --tm-purple: #a855f7;
+  --tm-lime: #a3e635;
+  --tm-text: #f5f5f5;
+  --tm-muted: #92929e;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  width: 100%;
+  min-width: 0;
+  padding: 24px;
+
+  color: var(--tm-text);
+  color-scheme: dark;
+
+  animation: tm-fade-in 0.4s ease;
+}
+
+.training-monitor-dashboard,
+.training-monitor-dashboard * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+
+.training-monitor-dashboard .tm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  padding: 26px;
+
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(168, 85, 247, 0.14),
+      transparent 65%
+    ),
+    var(--tm-surface);
+
+  border: 1px solid var(--tm-border);
+  border-radius: 25px;
+}
+
+.training-monitor-dashboard .tm-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.training-monitor-dashboard .tm-heading > svg {
+  flex-shrink: 0;
+}
+
+.training-monitor-dashboard h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 750;
+  letter-spacing: -1px;
+  line-height: 1.25;
+}
+
+.training-monitor-dashboard h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.training-monitor-dashboard h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.training-monitor-dashboard p {
+  margin: 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.training-monitor-dashboard .tm-muted {
+  color: var(--tm-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.training-monitor-dashboard .tm-accent {
+  color: var(--tm-lime);
+  font-weight: 700;
+}
+
+/* ==========================================
+   STATUS
+   ========================================== */
+
+.training-monitor-dashboard .tm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  border: 1px solid var(--tm-border);
+  border-radius: 25px;
+
+  font-size: 12px;
+  font-weight: 650;
+  text-transform: capitalize;
+
+  color: var(--tm-muted);
+  background: #202020;
+}
+
+.training-monitor-dashboard .tm-status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.training-monitor-dashboard .tm-status-online,
+.training-monitor-dashboard .tm-status-target_reached {
+  color: var(--tm-lime);
+  background: rgba(163, 230, 53, 0.08);
+  border-color: rgba(163, 230, 53, 0.2);
+}
+
+.training-monitor-dashboard .tm-status-degraded,
+.training-monitor-dashboard .tm-status-partial {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.08);
+  border-color: rgba(251, 191, 36, 0.2);
+}
+
+.training-monitor-dashboard .tm-status-error,
+.training-monitor-dashboard .tm-status-offline {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+  border-color: rgba(248, 113, 113, 0.2);
+}
+
+/* ==========================================
+   PANELS
+   ========================================== */
+
+.training-monitor-dashboard .tm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  min-width: 0;
+  padding: 24px;
+
+  background: var(--tm-surface);
+  border: 1px solid var(--tm-border);
+  border-radius: 20px;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.training-monitor-dashboard .tm-panel:hover {
+  border-color: rgba(168, 85, 247, 0.25);
+}
+
+.training-monitor-dashboard .tm-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================
+   CONTROLS
+   ========================================== */
+
+.training-monitor-dashboard .tm-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.training-monitor-dashboard .tm-controls > label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  min-width: 0;
+  color: var(--tm-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.training-monitor-dashboard .tm-controls > label:first-child {
+  flex: 1 1 260px;
+}
+
+.training-monitor-dashboard select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  color: var(--tm-text);
+  background: #1c1c1c;
+  border: 1px solid #353535;
+  border-radius: 15px;
+
+  font: inherit;
+  font-size: 13px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.training-monitor-dashboard select:hover {
+  border-color: var(--tm-purple);
+  background: #222;
+}
+
+.training-monitor-dashboard select:focus-visible,
+.training-monitor-dashboard button:focus-visible,
+.training-monitor-dashboard input:focus-visible {
+  outline: 2px solid var(--tm-purple);
+  outline-offset: 3px;
+}
+
+.training-monitor-dashboard .tm-controls .tm-toggle {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+
+  min-height: 44px;
+  padding: 0 10px;
+
+  color: var(--tm-text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.training-monitor-dashboard .tm-toggle input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+
+  accent-color: var(--tm-purple);
+  cursor: pointer;
+}
+
+.training-monitor-dashboard .tm-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 44px;
+  padding: 12px 22px;
+
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+
+  color: #fff;
+  border: 0;
+  border-radius: 25px;
+
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.training-monitor-dashboard .tm-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 24px rgba(168, 85, 247, 0.3);
+}
+
+.training-monitor-dashboard .tm-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.training-monitor-dashboard .tm-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   METRIC CARDS
+   ========================================== */
+
+.training-monitor-dashboard .tm-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.training-monitor-dashboard .tm-metric-card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 160px;
+  padding: 20px;
+
+  background:
+    linear-gradient(145deg, rgba(168, 85, 247, 0.05), transparent 70%),
+    var(--tm-surface);
+
+  border: 1px solid var(--tm-border);
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.training-monitor-dashboard .tm-metric-card:hover {
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.training-monitor-dashboard .tm-metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: var(--tm-purple);
+  background: rgba(168, 85, 247, 0.12);
+
+  border: 1px solid rgba(168, 85, 247, 0.15);
+  border-radius: 15px;
+}
+
+.training-monitor-dashboard .tm-metric-value {
+  color: var(--tm-lime);
+
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   PROGRESS BARS
+   ========================================== */
+
+.training-monitor-dashboard .tm-progress-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.training-monitor-dashboard .tm-progress-track {
+  position: relative;
+
+  width: 100%;
+  height: 10px;
+
+  background: #292929;
+  border-radius: 25px;
+
+  overflow: hidden;
+}
+
+.training-monitor-dashboard .tm-progress-fill {
+  height: 100%;
+
+  background: linear-gradient(90deg, #7c3aed, #a855f7, #c084fc);
+
+  border-radius: inherit;
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.4);
+}
+
+/* ==========================================
+   DETAIL GRID
+   ========================================== */
+
+.training-monitor-dashboard .tm-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.training-monitor-dashboard .tm-detail-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 16px;
+
+  background: #1a1a1a;
+  border: 1px solid #282828;
+  border-radius: 15px;
+}
+
+.training-monitor-dashboard .tm-detail-grid span {
+  color: var(--tm-muted);
+  font-size: 12px;
+}
+
+.training-monitor-dashboard .tm-detail-grid strong {
+  font-size: 16px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   ANALYTICS CHARTS
+   ========================================== */
+
+.training-monitor-dashboard .tm-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.training-monitor-dashboard .tm-chart {
+  width: 100%;
+  min-width: 0;
+  height: 280px;
+}
+
+.training-monitor-dashboard .recharts-responsive-container {
+  min-width: 0;
+}
+
+.training-monitor-dashboard .recharts-cartesian-axis-tick-value {
+  fill: #92929e;
+}
+
+.training-monitor-dashboard .recharts-legend-item-text {
+  font-size: 12px;
+}
+
+.training-monitor-dashboard .recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.training-monitor-dashboard .recharts-default-tooltip {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================
+   PROCESS TABLE
+   ========================================== */
+
+.training-monitor-dashboard .tm-table-wrapper {
+  width: 100%;
+  min-width: 0;
+
+  overflow-x: auto;
+
+  border: 1px solid var(--tm-border);
+  border-radius: 15px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #484848 #171717;
+}
+
+.training-monitor-dashboard .tm-table {
+  width: 100%;
+  min-width: 850px;
+
+  border-collapse: collapse;
+  text-align: left;
+
+  font-size: 13px;
+}
+
+.training-monitor-dashboard .tm-table thead {
+  background: #1c1c1c;
+}
+
+.training-monitor-dashboard .tm-table th {
+  padding: 15px 16px;
+
+  color: var(--tm-muted);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  border-bottom: 1px solid var(--tm-border);
+}
+
+.training-monitor-dashboard .tm-table td {
+  padding: 16px;
+
+  border-bottom: 1px solid #242424;
+
+  color: var(--tm-text);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.training-monitor-dashboard .tm-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.training-monitor-dashboard .tm-table tbody tr:hover {
+  background: rgba(168, 85, 247, 0.06);
+}
+
+.training-monitor-dashboard .tm-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+/* ==========================================
+   EMPTY & ERROR STATES
+   ========================================== */
+
+.training-monitor-dashboard .tm-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 100px;
+  padding: 24px;
+
+  color: var(--tm-muted);
+  font-size: 13px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px dashed #333;
+  border-radius: 15px;
+}
+
+.training-monitor-dashboard .tm-error {
+  padding: 16px 20px;
+
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.07);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 15px;
+
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SAFETY PANEL
+   ========================================== */
+
+.training-monitor-dashboard .tm-safety {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+
+  background:
+    linear-gradient(135deg, rgba(163, 230, 53, 0.045), transparent),
+    var(--tm-surface);
+
+  border-color: rgba(163, 230, 53, 0.15);
+}
+
+.training-monitor-dashboard .tm-safety > svg {
+  flex-shrink: 0;
+}
+
+.training-monitor-dashboard .tm-safety > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+
+.training-monitor-dashboard .tm-spinning {
+  animation: tm-spin 1s linear infinite;
+}
+
+@keyframes tm-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tm-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 1400px) {
+  .training-monitor-dashboard .tm-metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .training-monitor-dashboard .tm-metrics-grid,
+  .training-monitor-dashboard .tm-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .training-monitor-dashboard .tm-charts-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .training-monitor-dashboard {
+    padding: 12px;
+    gap: 16px;
+  }
+
+  .training-monitor-dashboard .tm-header,
+  .training-monitor-dashboard .tm-panel {
+    padding: 18px;
+    border-radius: 20px;
+  }
+
+  .training-monitor-dashboard .tm-controls {
+    align-items: stretch;
+  }
+
+  .training-monitor-dashboard .tm-controls > label:first-child {
+    flex: 1 1 100%;
+  }
+
+  .training-monitor-dashboard .tm-metrics-grid {
+    gap: 12px;
+  }
+
+  .training-monitor-dashboard .tm-metric-card {
+    min-height: 145px;
+    padding: 15px;
+    border-radius: 15px;
+  }
+
+  .training-monitor-dashboard .tm-metric-value {
+    font-size: 23px;
+  }
+
+  .training-monitor-dashboard .tm-detail-grid {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .training-monitor-dashboard {
+    padding: 8px;
+  }
+
+  .training-monitor-dashboard .tm-metrics-grid,
+  .training-monitor-dashboard .tm-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .training-monitor-dashboard .tm-controls {
+    flex-direction: column;
+  }
+
+  .training-monitor-dashboard .tm-controls > label:first-child {
+    flex: initial;
+  }
+
+  .training-monitor-dashboard .tm-button {
+    width: 100%;
+  }
+
+  .training-monitor-dashboard .tm-header {
+    padding: 16px;
+  }
+
+  .training-monitor-dashboard .tm-heading {
+    gap: 10px;
+  }
+
+  .training-monitor-dashboard h1 {
+    font-size: 23px;
+  }
+
+  .training-monitor-dashboard h2 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .training-monitor-dashboard,
+  .training-monitor-dashboard *,
+  .training-monitor-dashboard *::before,
+  .training-monitor-dashboard *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -33,7 +33,7 @@ def detect_active_training() -> dict[str, Any]:
     try:
         import psutil
     except ImportError:
-        return {"active": False, "processes": []}
+        return {"active": False, "unknown": True, "processes": []}
 
     processes = []
     for proc in psutil.process_iter(["pid", "cmdline", "create_time"]):
@@ -61,56 +61,39 @@ def detect_active_training() -> dict[str, Any]:
 
 
 def gpu_stats() -> dict[str, Any]:
+    import csv
+    import subprocess
+
     try:
-        import torch
-
-        if not torch.cuda.is_available():
-            return {"available": False}
-        free, total = torch.cuda.mem_get_info(0)
-        allocated = torch.cuda.memory_allocated(0)
-        reserved = torch.cuda.memory_reserved(0)
-        util = None
-        try:
-            import subprocess
-
-            out = subprocess.check_output(
-                [
-                    "nvidia-smi",
-                    "--query-gpu=utilization.gpu,memory.used,memory.total",
-                    "--format=csv,noheader,nounits",
-                ],
-                text=True,
-                timeout=2,
-            ).strip()
-            parts = [p.strip() for p in out.split(",")]
-            if len(parts) >= 3:
-                util = float(parts[0])
-        except Exception:
-            util = None
-        return {
-            "available": True,
-            "name": torch.cuda.get_device_name(0),
-            "utilization_pct": util,
-            "vram_free_gb": round(free / (1024**3), 3),
-            "vram_total_gb": round(total / (1024**3), 3),
-            "vram_allocated_gb": round(allocated / (1024**3), 3),
-            "vram_reserved_gb": round(reserved / (1024**3), 3),
-            "vram_used_pct": round(100.0 * (1.0 - free / max(total, 1)), 2),
-        }
-    except Exception as exc:
-        return {"available": False, "error": str(exc)}
+        output = subprocess.check_output([
+            "nvidia-smi", "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu",
+            "--format=csv,noheader,nounits",
+        ], text=True, timeout=2, stderr=subprocess.DEVNULL)
+        devices = []
+        for name, util, used, total, temp in csv.reader(output.splitlines(), skipinitialspace=True):
+            memory = float(total)
+            occupied = float(used)
+            devices.append({
+                "name": name, "utilization_pct": int(util) if util.isdigit() else None,
+                "temperature_c": int(temp) if temp.isdigit() else None,
+                "vram_used_gb": round(occupied / 1024, 2),
+                "vram_free_gb": round((memory - occupied) / 1024, 2),
+                "vram_total_gb": round(memory / 1024, 2),
+                "vram_used_pct": round(100 * occupied / max(memory, 1), 1),
+            })
+        if devices:
+            return {"available": True, **devices[0], "devices": devices}
+    except (OSError, subprocess.SubprocessError, ValueError, csv.Error):
+        pass
+    return {"available": False, "devices": []}
 
 
 def list_checkpoints() -> list[dict[str, Any]]:
     items: list[dict[str, Any]] = []
     patterns = [
-        MODELS / "llm_v3" / "best.pt",
-        MODELS / "llm_v3" / "last.pt",
-        *sorted((MODELS).glob("llm_v3_sft*/best.pt")),
-        *sorted((MODELS).glob("llm_v3_sft*/last.pt")),
-        *sorted((MODELS).glob("llm_v3_smoke*/best.pt")),
-        *sorted((MODELS).glob("qwen25_1_5b_lora*/adapter_config.json")),
-        *sorted((MODELS).glob("qwen25_1_5b_lora*/train_summary.json")),
+        *MODELS.glob("llm_v3*/*.pt"),
+        *MODELS.glob("qwen25*/adapter_model.*"),
+        *MODELS.glob("qwen25*/checkpoint-*/adapter_model.*"),
     ]
     seen: set[str] = set()
     for path in patterns:
@@ -120,37 +103,30 @@ def list_checkpoints() -> list[dict[str, Any]]:
         if key in seen:
             continue
         seen.add(key)
-        stat = path.stat()
+        try:
+            stat = path.stat()
+        except OSError:
+            continue
         meta: dict[str, Any] = {
             "path": str(path.relative_to(ROOT)).replace("\\", "/"),
             "absolute": str(path.resolve()),
             "size_mb": round(stat.st_size / (1024**2), 2),
             "modified": stat.st_mtime,
         }
-        if path.suffix == ".pt":
-            try:
-                import torch
-
-                ckpt = torch.load(path, map_location="cpu", weights_only=False)
-                meta.update(
-                    {
-                        "step": ckpt.get("step"),
-                        "best_val_loss": ckpt.get("best_val_loss"),
-                        "dataset_fingerprint": (ckpt.get("dataset_fingerprint") or "")[:16]
-                        or None,
-                        "tokenizer_fingerprint": (ckpt.get("tokenizer_fingerprint") or "")[
-                            :16
-                        ]
-                        or None,
-                    }
-                )
-            except Exception as exc:
-                meta["load_error"] = str(exc)
+        state = _read_json(path.parent / "trainer_state.json")
+        if state:
+            meta["step"] = state.get("global_step")
         summary = path.parent / "train_summary.json"
         if not summary.exists():
             summary = path.parent / "sft_summary.json"
         if summary.exists():
-            meta["summary"] = _read_json(summary)
+            info = _read_json(summary) or {}
+            meta["summary"] = info
+            for key in ("dataset_fingerprint", "tokenizer_fingerprint"):
+                meta[key] = (info.get(key) or "")[:16] or None
+            if path.name == "best.pt":
+                meta["best_val_loss"] = info.get("best_val_loss")
+                meta["step"] = info.get("best_step")
         items.append(meta)
     items.sort(key=lambda x: x.get("modified") or 0, reverse=True)
     return items
@@ -161,27 +137,38 @@ def _history_from_live(live_path: Path) -> list[dict[str, Any]]:
     points: list[dict[str, Any]] = []
     if not hist_path.is_file():
         return points
-    with open(hist_path, encoding="utf-8") as f:
+    with hist_path.open("rb") as f:
+        f.seek(max(0, hist_path.stat().st_size - 262144))
         for line in f:
             line = line.strip()
             if not line:
                 continue
             try:
                 points.append(json.loads(line))
-            except json.JSONDecodeError:
+            except (json.JSONDecodeError, UnicodeDecodeError):
                 continue
     return points[-300:]
 
 
-def run_status(run_id: str = "llm_v3") -> dict[str, Any]:
+def run_status(run_id: str = "llm_v3", *, snapshot=None) -> dict[str, Any]:
     live = MODELS / run_id / "live_status.json"
     summary = _read_json(MODELS / run_id / "train_summary.json") or _read_json(
         MODELS / run_id / "sft_summary.json"
     )
     live_data = _read_json(live) or {}
     history = _history_from_live(live)
-    active = detect_active_training()
-    gpu = gpu_stats()
+    active, gpu, checkpoints = snapshot or (detect_active_training(), gpu_stats(), list_checkpoints())
+    if run_id.startswith("qwen"):
+        states = sorted((MODELS / run_id).glob("checkpoint-*/trainer_state.json"),
+                        key=lambda p: int(p.parent.name[11:]) if p.parent.name[11:].isdigit() else -1)
+        for path in reversed(states):
+            state = _read_json(path)
+            if state:
+                history = [dict(row, train_loss=row.get("loss"), val_loss=row.get("eval_loss"))
+                           for row in state.get("log_history", [])[-300:]]
+                live_data = {**(history[-1] if history else {}), "step": state.get("global_step"),
+                             "max_steps": state.get("max_steps")}
+                break
 
     step = live_data.get("step") or (summary or {}).get("steps")
     max_steps = live_data.get("max_steps")
@@ -212,15 +199,15 @@ def run_status(run_id: str = "llm_v3") -> dict[str, Any]:
             "tokens_per_sec": live_data.get("tokens_per_sec"),
             "eta_sec": live_data.get("eta_sec"),
             "eta_human": live_data.get("eta_human"),
-            "vram_gb": live_data.get("vram_gb") or gpu.get("vram_allocated_gb"),
+            "vram_gb": live_data.get("vram_gb") or gpu.get("vram_used_gb"),
             "gpu_utilization_pct": gpu.get("utilization_pct"),
         },
         "history": history,
-        "can_start_gpu_job": not active["active"],
+        "can_start_gpu_job": gpu["available"] and not active["active"] and not active.get("unknown") and gpu["vram_used_pct"] < 90,
         "checkpoints": [
             c
-            for c in list_checkpoints()
-            if run_id in c["path"] or c["path"].startswith(f"models/{run_id}")
+            for c in checkpoints
+            if c["path"].startswith(f"models/{run_id}/")
         ][:12],
     }
 
@@ -247,24 +234,16 @@ def write_live_status(run_dir: Path | str, payload: dict[str, Any]) -> None:
 
 
 def dashboard_snapshot() -> dict[str, Any]:
-    runs = []
-    for name in ("llm_v3", "llm_v3_sft", "llm_v3_sft_smoke", "llm_v3_smoke", "qwen25_1_5b_lora"):
-        path = MODELS / name
-        if path.exists() or (MODELS / "llm_v3").exists():
-            if name.startswith("qwen") and not any(MODELS.glob("qwen25*")):
-                continue
-            if not path.exists() and name != "llm_v3":
-                continue
-            runs.append(run_status(name if path.exists() else "llm_v3"))
-    # de-dupe by run_id
-    unique = {r["run_id"]: r for r in runs}
-    active = detect_active_training()
+    active, gpu, checkpoints = detect_active_training(), gpu_stats(), list_checkpoints()
+    runs = [run_status(path.name, snapshot=(active, gpu, checkpoints))
+            for path in sorted(MODELS.glob("*"))
+            if path.is_dir() and path.name.startswith(("llm_v3", "qwen25_"))]
     return {
-        "gpu": gpu_stats(),
+        "gpu": gpu,
         "active_training": active,
-        "can_start_gpu_job": not active["active"],
-        "runs": list(unique.values()),
-        "checkpoints": list_checkpoints()[:20],
+        "can_start_gpu_job": gpu["available"] and not active["active"] and not active.get("unknown") and gpu["vram_used_pct"] < 90,
+        "runs": runs,
+        "checkpoints": checkpoints[:20],
         "corpus": _corpus_quality_brief(),
     }
 

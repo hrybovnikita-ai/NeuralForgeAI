@@ -43,6 +43,7 @@ const OUTPUT_BUDGET_OPTIONS = [512, 1024, 2048, 4096, 8192] as const
 type MessageRole = 'user' | 'assistant'
 
 interface ChatMessage {
+  sources?: GenerationStreamEvent['sources']
   id: string
   role: MessageRole
   content: string
@@ -79,6 +80,8 @@ interface LoadedOutputBudget {
 }
 
 interface ChatStudioProps {
+  knowledgePrompt?: string
+  initialModel?: string
   api: NeuralForgeApi
 }
 
@@ -257,7 +260,7 @@ function getErrorMessage(error: unknown): string {
 }
 
 function formatTokens(value: number | null | undefined): string {
-  return typeof value === 'number' ? value.toLocaleString() : '—'
+  return typeof value === 'number' ? value.toLocaleString('en-US') : '—'
 }
 
 function conversationTitle(prompt: string): string {
@@ -279,15 +282,15 @@ function renderUsage(usage?: TokenUsage) {
   )
 }
 
-export function ChatStudio({ api }: ChatStudioProps) {
+export function ChatStudio({ api, initialModel, knowledgePrompt }: ChatStudioProps) {
   const [loadedHistory] = useState(loadChatHistory)
   const [loadedOutputBudget] = useState(loadOutputBudget)
   const [chatState, setChatState] = useState(loadedHistory.state)
   const [historyNotice, setHistoryNotice] = useState(loadedHistory.error)
   const [maxOutputTokens, setMaxOutputTokens] = useState(loadedOutputBudget.value)
   const [settingsError, setSettingsError] = useState(loadedOutputBudget.error)
-  const [provider, setProvider] = useState<AIProvider>('gemini')
-  const [useRag, setUseRag] = useState(false)
+  const [provider, setProvider] = useState<AIProvider>(initialModel || knowledgePrompt !== undefined ? 'local' : 'gemini')
+  const [useRag, setUseRag] = useState(knowledgePrompt !== undefined)
   const [ragStatus, setRagStatus] = useState<{ documents: number; embedding_model: string } | null>(
     null,
   )
@@ -296,14 +299,15 @@ export function ChatStudio({ api }: ChatStudioProps) {
   const [models, setModels] = useState<string[]>([])
   const [modelsByProvider, setModelsByProvider] = useState<
     Partial<Record<AIProvider, string>>
-  >({})
+  >(initialModel ? { local: initialModel } : {})
+  const [contextTurns, setContextTurns] = useState(0)
   const [modelRefresh, setModelRefresh] = useState(0)
   const [modelsLoading, setModelsLoading] = useState(true)
   const [modelsError, setModelsError] = useState('')
   const [providersError, setProvidersError] = useState('')
   const [usage, setUsage] = useState<AIUsageSnapshot>({})
   const [usageError, setUsageError] = useState('')
-  const [draft, setDraft] = useState('')
+  const [draft, setDraft] = useState(knowledgePrompt ?? '')
   const [generating, setGenerating] = useState(false)
   const [generationError, setGenerationError] = useState('')
   const [generationNotice, setGenerationNotice] = useState('')
@@ -543,11 +547,16 @@ export function ChatStudio({ api }: ChatStudioProps) {
     controllerRef.current = controller
 
     try {
+      const messages = activeConversation.messages
+      const end = replaceMessageId ? Math.max(0, messages.findIndex(m => m.id === replaceMessageId) - 1) : messages.length
+      const context = contextTurns ? messages.slice(Math.max(0, end - contextTurns * 2), end)
+        .filter(m => m.content).map(m => m.role + ': ' + m.content).join('\n').slice(-8000) : ''
+      const budget = 100000 - prompt.length - 20
       await api.streamGeneration(
         {
           provider,
           model: selectedModel,
-          prompt,
+          prompt: context && budget > 0 ? context.slice(-budget) + '\nuser: ' + prompt + '\nassistant:' : prompt,
           max_tokens: maxOutputTokens,
           use_rag: useRag,
         },
@@ -558,6 +567,7 @@ export function ChatStudio({ api }: ChatStudioProps) {
             updatedAt: new Date().toISOString(),
             messages: conversation.messages.map((message) => {
               if (message.id !== assistantId) return message
+              if (event.type === 'sources') return { ...message, sources: event.sources }
               if (event.type === 'usage') {
                 const finishReason = event.finish_reason ?? undefined
                 const truncated =
@@ -664,6 +674,7 @@ export function ChatStudio({ api }: ChatStudioProps) {
     stopGeneration()
     setModelsLoading(true)
     setModelsError('')
+    if (nextProvider !== 'local') setUseRag(false)
     setProvider(nextProvider)
     setGenerationError('')
     setGenerationNotice('')
@@ -732,7 +743,7 @@ export function ChatStudio({ api }: ChatStudioProps) {
             NEURALFORGE INTELLIGENCE
           </span>
           <h2>AI Chat Studio</h2>
-          <p>Move between cloud intelligence and your own local model.</p>
+          <p>Chat Studio v2 / Stream replies from local and cloud models.</p>
         </div>
         <button
           className="chat-pill-button chat-new-button"
@@ -908,10 +919,23 @@ export function ChatStudio({ api }: ChatStudioProps) {
               </select>
             </label>
             <label className="chat-select-field chat-output-budget">
+              <span>CHAT CONTEXT</span>
+              <select aria-label="Previous turns" value={contextTurns}
+                onChange={event => setContextTurns(Number(event.target.value))}>
+                <option value={0}>Current prompt</option>
+                <option value={1}>Last turn</option>
+                <option value={4}>Last 4 turns</option>
+              </select>
+            </label>
+            <label className="chat-select-field chat-output-budget">
               <span>LOCAL RAG</span>
               <select
                 aria-label="Use local RAG"
-                onChange={(event) => setUseRag(event.target.value === 'on')}
+                onChange={event => {
+                  const enabled = event.target.value === 'on'
+                  if (enabled && provider !== 'local' && !window.confirm('Send retrieved document excerpts to the selected cloud provider?')) return
+                  setUseRag(enabled)
+                }}
                 value={useRag ? 'on' : 'off'}
               >
                 <option value="off">Off</option>
@@ -919,7 +943,7 @@ export function ChatStudio({ api }: ChatStudioProps) {
                   On
                   {ragStatus
                     ? ` (${ragStatus.documents} docs · MiniLM)`
-                    : ' (FAISS + MiniLM)'}
+                    : ' (Hybrid search)'}
                 </option>
               </select>
             </label>
@@ -934,7 +958,7 @@ export function ChatStudio({ api }: ChatStudioProps) {
               >
                 {OUTPUT_BUDGET_OPTIONS.map((budget) => (
                   <option key={budget} value={budget}>
-                    {budget.toLocaleString()} tokens
+                    {budget.toLocaleString('en-US')} tokens
                   </option>
                 ))}
               </select>
@@ -1053,6 +1077,13 @@ export function ChatStudio({ api }: ChatStudioProps) {
                         <span />
                       </div>
                     ) : null}
+                    {message.sources?.length === 0 && <p>No matching sources. This reply has no retrieved evidence.</p>}
+                    {message.sources?.map(source => (
+                      <details className="forge-meter" key={source.id}>
+                        <summary>[Source {source.id}] {source.source} / {source.location}</summary>
+                        <p>{source.text}</p>
+                      </details>
+                    ))}
                     {message.error && (
                       <p className="chat-message-error" role="alert">
                         {message.error}

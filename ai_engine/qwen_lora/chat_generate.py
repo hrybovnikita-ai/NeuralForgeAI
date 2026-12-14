@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import threading
+from queue import Empty
 from pathlib import Path
 
 import torch
@@ -106,6 +107,7 @@ class QwenChat:
             self.tokenizer,
             skip_prompt=True,
             skip_special_tokens=True,
+            timeout=1.0,
         )
         gen_kwargs = {
             "input_ids": input_ids,
@@ -119,10 +121,46 @@ class QwenChat:
             "streamer": streamer,
         }
 
-        thread = threading.Thread(target=self.model.generate, kwargs=gen_kwargs)
+        from transformers import StoppingCriteria, StoppingCriteriaList
+
+        stopped = threading.Event()
+        errors: list[Exception] = []
+
+        class StopWhenClosed(StoppingCriteria):
+            def __call__(self, input_ids, scores, **kwargs):
+                return stopped.is_set()
+
+        gen_kwargs["stopping_criteria"] = StoppingCriteriaList([StopWhenClosed()])
+
+        def generate_worker():
+            try:
+                # Inference mode is thread-local; the generator decorator does
+                # not apply to the worker that actually executes the model.
+                with torch.inference_mode():
+                    self.model.generate(**gen_kwargs)
+            except Exception as error:
+                errors.append(error)
+                streamer.on_finalized_text("", stream_end=True)
+
+        thread = threading.Thread(target=generate_worker, daemon=True)
         thread.start()
         acc = ""
-        for piece in streamer:
-            acc += piece
-            yield acc
-        thread.join()
+        try:
+            while True:
+                try:
+                    piece = next(streamer)
+                except Empty:
+                    if errors:
+                        raise RuntimeError("Qwen generation failed") from errors[0]
+                    if not thread.is_alive():
+                        raise RuntimeError("Qwen generation ended without completing the stream")
+                    continue
+                except StopIteration:
+                    break
+                acc += piece
+                yield acc
+            if errors:
+                raise RuntimeError("Qwen generation failed") from errors[0]
+        finally:
+            stopped.set()
+            thread.join(timeout=2.0)

@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import type { LocalArtifact, NeuralForgeApi } from '../api'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, Boxes, BrainCircuit, Search } from 'lucide-react'
 import type { ModelVersion, PageId } from '../types'
 import { algorithmLabel, newestFirst } from '../modelUtils'
@@ -12,6 +13,8 @@ import {
 } from './ui'
 
 interface ModelRegistryProps {
+  api: NeuralForgeApi
+  onOpen: (model: string) => void
   models: ModelVersion[]
   loading: boolean
   onNavigate: (page: PageId) => void
@@ -19,12 +22,27 @@ interface ModelRegistryProps {
 }
 
 export function ModelRegistry({
+  api, onOpen,
   models,
   loading,
   onNavigate,
   onSelectModel,
 }: ModelRegistryProps) {
   const [query, setQuery] = useState('')
+  const [items, setItems] = useState<LocalArtifact[]>([])
+  const [notice, setNotice] = useState('Scanning checkpoints...')
+  const [revision, setRevision] = useState(0)
+  const [family, setFamily] = useState('All')
+  useEffect(() => {
+    let active = true
+    api.localArtifacts().then(rows => {
+      if (active) {
+        setItems(rows)
+        setNotice(rows.length ? '' : 'No local checkpoints found.')
+      }
+    }).catch(() => { if (active) setNotice('Discovery failed. Retry the scan.') })
+    return () => { active = false }
+  }, [api, revision])
   const sorted = useMemo(() => newestFirst(models), [models])
   const filtered = sorted.filter((model) =>
     `${model.name} ${model.algorithm} ${model.id}`
@@ -48,6 +66,27 @@ export function ModelRegistry({
           </ActionButton>
         }
       />
+      <Panel title="Model Registry v2" description="Local files / structural checks only. Opening a studio does not start generation."
+        action={<button className="forge-button" onClick={() => setRevision(v => v + 1)}>Rescan</button>}>
+        <div className="forge-tools">
+          {['All', 'LLM', 'LoRA', 'Vision'].map(name =>
+            <button key={name} className="forge-button" aria-pressed={family === name}
+              onClick={() => setFamily(name)}>{name}</button>)}
+          <span>{items.length} files</span>
+        </div>
+        {notice && <p role="status">{notice}</p>}
+        <div className="forge-list">
+          {items.filter(row => family === 'All' || family === row.family).map(row =>
+            <div key={row.path} className="forge-row">
+              <b>{row.family}</b>
+              <div><strong>{row.model ?? row.path}</strong>
+                <small>{row.model && row.path + ' / '}{row.size_mb} MB</small></div>
+              {row.model ? <button className="forge-button" onClick={() => onOpen(row.model!)}>
+                {row.family === 'Vision' ? 'Open vision' : 'Open chat'}</button>
+                : <span>{row.issue ?? 'Archive only'}</span>}
+            </div>)}
+        </div>
+      </Panel>
       <Panel
         action={
           <label className="table-search">
