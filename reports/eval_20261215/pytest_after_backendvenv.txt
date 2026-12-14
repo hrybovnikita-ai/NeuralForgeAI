@@ -1,0 +1,129 @@
+﻿........................................................................ [ 20%]
+...........................F..F......................................... [ 40%]
+...F........F........................................................... [ 60%]
+..........................F............................................. [ 80%]
+....................................................................     [100%]
+================================== FAILURES ===================================
+___________________________ test_peft_config_builds ___________________________
+
+    def test_peft_config_builds():
+>       peft_cfg = build_peft_config(QwenLoraConfig())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ai_engine\qwen_lora\test_qwen_lora.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cfg = QwenLoraConfig(model_id='Qwen/Qwen2.5-1.5B-Instruct', output_dir='models/qwen25_1_5b_lora', dataset_dir='datasets/qwen...roj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'), use_qlora=False, bf16=True, gradient_checkpointing=True, seed=42)
+
+    def build_peft_config(cfg: QwenLoraConfig):
+>       from peft import LoraConfig, TaskType
+E       ModuleNotFoundError: No module named 'peft'
+
+ai_engine\qwen_lora\train.py:22: ModuleNotFoundError
+_________________ test_sft_config_uses_warmup_steps_not_ratio _________________
+
+tmp_path = WindowsPath('C:/Users/Никита/AppData/Local/Temp/pytest-of-Никита/pytest-40/test_sft_config_uses_warmup_st0')
+
+    def test_sft_config_uses_warmup_steps_not_ratio(tmp_path: Path):
+        """TRL 1.20 / Transformers 5.x: warmup_ratio is unsupported; warmup_steps only."""
+        import dataclasses
+    
+>       from trl import SFTConfig
+E       ModuleNotFoundError: No module named 'trl'
+
+ai_engine\qwen_lora\test_qwen_lora.py:59: ModuleNotFoundError
+_______________ test_cifar_evaluation_endpoint_returns_metrics ________________
+
+vision_client = <starlette.testclient.TestClient object at 0x0000020F30B2B010>
+tmp_path = WindowsPath('C:/Users/Никита/AppData/Local/Temp/pytest-of-Никита/pytest-40/test_cifar_evaluation_endpoint0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020F3905B490>
+
+    def test_cifar_evaluation_endpoint_returns_metrics(
+        vision_client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        checkpoint = tmp_path / "placeholder.pt"
+        checkpoint.write_bytes(b"temporary test checkpoint marker")
+        monkeypatch.setattr(vision_api, "RESNET_MODEL_PATH", checkpoint)
+    
+        def fake_evaluation(model_path: Path) -> dict[str, float]:
+            assert model_path == checkpoint
+            return {"precision": 0.8, "recall": 0.7, "f1_score": 0.75}
+    
+>       monkeypatch.setattr(vision_api, "evaluate_cifar10", fake_evaluation)
+E       AttributeError: <module 'backend.vision_api' from 'D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\backend\\vision_api.py'> has no attribute 'evaluate_cifar10'
+
+ai_engine\test_resnet.py:201: AttributeError
+______________ test_transfer_evaluation_endpoint_returns_metrics ______________
+
+vision_client = <starlette.testclient.TestClient object at 0x0000020F38757790>
+tmp_path = WindowsPath('C:/Users/Никита/AppData/Local/Temp/pytest-of-Никита/pytest-40/test_transfer_evaluation_endpo0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020F387963D0>
+
+    def test_transfer_evaluation_endpoint_returns_metrics(
+        vision_client: TestClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        checkpoint = tmp_path / "placeholder.pt"
+        checkpoint.write_bytes(b"temporary test checkpoint marker")
+        monkeypatch.setattr(vision_api, "TRANSFER_MODEL_PATH", checkpoint)
+    
+        def fake_evaluation(model_path: Path) -> dict[str, float]:
+            assert model_path == checkpoint
+            return {"precision": 0.8, "recall": 0.7, "f1_score": 0.75}
+    
+>       monkeypatch.setattr(vision_api, "evaluate_transfer", fake_evaluation)
+E       AttributeError: <module 'backend.vision_api' from 'D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\backend\\vision_api.py'> has no attribute 'evaluate_transfer'
+
+ai_engine\test_transfer.py:178: AttributeError
+_______________ test_ai_api_starts_without_optional_torchvision _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000020F5E02BB50>
+
+    def test_ai_api_starts_without_optional_torchvision(monkeypatch) -> None:
+        real_import = builtins.__import__
+    
+        def import_without_torchvision(name, *args, **kwargs):
+            if name == "torchvision" or name.startswith("torchvision."):
+                raise ModuleNotFoundError("torchvision is not installed")
+            return real_import(name, *args, **kwargs)
+    
+        monkeypatch.setattr(builtins, "__import__", import_without_torchvision)
+        get_predictor.cache_clear()
+        app = create_app(engine=object(), provider_gateway=ProviderGateway())
+    
+        with TestClient(app) as client:
+            assert client.get("/api/health").json() == {
+                "status": "healthy",
+                "ai_engine": "ready",
+            }
+            assert client.get("/api/ai/providers").status_code == 200
+            vision = client.get("/api/vision/status")
+>           assert vision.status_code == 503
+E           assert 200 == 503
+E            +  where 200 = <Response [200 OK]>.status_code
+
+tests\test_backend_startup_without_vision_deps.py:31: AssertionError
+============================== warnings summary ===============================
+tests/test_advanced_training.py::test_advanced_algorithms_train_persist_and_predict[xgboost]
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:357: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+tests/test_advanced_training.py::test_shap_explanation_returns_ranked_local_feature_values
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\shap\plots\colors\_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+tests/test_advanced_training.py::test_shap_explanation_returns_ranked_local_feature_values
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\shap\plots\colors\_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+tests/test_advanced_training.py::test_shap_explanation_returns_ranked_local_feature_values
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\shap\plots\colors\_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ai_engine/qwen_lora/test_qwen_lora.py::test_peft_config_builds - Modul...
+FAILED ai_engine/qwen_lora/test_qwen_lora.py::test_sft_config_uses_warmup_steps_not_ratio
+FAILED ai_engine/test_resnet.py::test_cifar_evaluation_endpoint_returns_metrics
+FAILED ai_engine/test_transfer.py::test_transfer_evaluation_endpoint_returns_metrics
+FAILED tests/test_backend_startup_without_vision_deps.py::test_ai_api_starts_without_optional_torchvision
+5 failed, 351 passed, 4 warnings in 35.68s

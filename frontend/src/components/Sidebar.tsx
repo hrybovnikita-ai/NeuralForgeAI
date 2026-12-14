@@ -6,6 +6,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Clock3,
+  Cpu,
   Database,
   Gauge,
   Layers3,
@@ -65,6 +66,11 @@ const navigation: {
         id: 'chat-studio',
         label: 'AI Chat Studio',
         icon: MessageSquareText,
+      },
+      {
+        id: 'inference',
+        label: 'Inference',
+        icon: Cpu,
       },
       {
         id: 'knowledge',

@@ -1,0 +1,25 @@
+{
+  "status": "created",
+  "output_dir": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\qwen_instruct_expanded",
+  "total": 8000,
+  "train": 6398,
+  "validation": 801,
+  "test": 801,
+  "languages": {
+    "uk": 2373,
+    "en": 2877,
+    "ru": 2750
+  },
+  "domains": {
+    "general_knowledge": 2672,
+    "mathematics": 2665,
+    "programming": 2663
+  },
+  "seed": 42,
+  "include_hf": false,
+  "paths": {
+    "train": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\qwen_instruct_expanded\\train.jsonl",
+    "validation": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\qwen_instruct_expanded\\validation.jsonl",
+    "test": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\qwen_instruct_expanded\\test.jsonl"
+  }
+}

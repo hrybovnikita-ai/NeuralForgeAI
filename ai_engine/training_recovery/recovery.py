@@ -29,6 +29,36 @@ def get_gpu_python() -> str:
     )
 
 
+def checkpoint_uses_hq_corpus(checkpoint: Path) -> bool:
+    """True when the checkpoint fingerprint matches datasets/llm_v3_hq."""
+    try:
+        import torch
+
+        from ai_engine.llm_v3.integrity import (
+            combine_fingerprints,
+            tokenizer_fingerprint,
+        )
+
+        ckpt = torch.load(
+            checkpoint, map_location="cpu", weights_only=False, mmap=True
+        )
+        stored = ckpt.get("dataset_fingerprint")
+        del ckpt
+        if not stored:
+            return False
+        memmap = ROOT / "datasets" / "llm_v3_hq" / "memmap"
+        parts = [
+            json.loads((memmap / split / "meta.json").read_text(encoding="utf-8"))[
+                "fingerprint"
+            ]
+            for split in ("train", "validation")
+        ]
+        tok = tokenizer_fingerprint(ROOT / "models" / "llm_v3" / "tokenizer.json")
+        return stored in (combine_fingerprints(*parts, tok), parts[0])
+    except Exception:
+        return False
+
+
 @dataclass
 class RecoveryPlan:
     model_name: str
@@ -172,7 +202,7 @@ class TrainingRecovery:
         self,
         target_steps: int = 2000,
         checkpoint_name: str = "interrupt.pt",
-        hq: bool = False,
+        hq: bool | None = None,
     ) -> RecoveryPlan:
 
         if checkpoint_name not in {
@@ -213,6 +243,11 @@ class TrainingRecovery:
         remaining = (
             target_steps - result.step
         )
+
+        if hq is None:
+            # Pick the corpus whose combined fingerprint the checkpoint was
+            # trained on, so the planned command passes strict validation.
+            hq = checkpoint_uses_hq_corpus(checkpoint)
 
         command = [
             get_gpu_python(),
@@ -302,7 +337,7 @@ if __name__ == "__main__":
                 if args.target_steps is None
                 else args.target_steps
             ),
-            hq=args.hq,
+            hq=True if args.hq else None,
         )
 
     print(

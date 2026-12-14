@@ -133,7 +133,14 @@ def load_checkpoint(
         and ckpt.get("cuda_rng_state") is not None
     ):
         try:
-            torch.cuda.set_rng_state_all(ckpt["cuda_rng_state"])
+            # map_location may move the saved ByteTensors to CUDA, but the
+            # setter only accepts CPU ByteTensors (otherwise TypeError).
+            torch.cuda.set_rng_state_all(
+                [
+                    torch.as_tensor(state).detach().to("cpu", dtype=torch.uint8)
+                    for state in ckpt["cuda_rng_state"]
+                ]
+            )
         except Exception as exc:  # pragma: no cover
             print(f"Warning: could not restore CUDA RNG state: {exc}")
 

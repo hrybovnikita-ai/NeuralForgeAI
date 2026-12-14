@@ -1,0 +1,38 @@
+{
+  "output_dir": "D:\\Users\\\u041d\u0438\u043a\u0438\u0442\u0430\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\qwen25_1_5b_lora_v2",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "use_qlora": false,
+  "smoke": false,
+  "device": "cuda",
+  "max_seq_len": 768,
+  "resume_from": "models/qwen25_1_5b_lora_v2/checkpoint-1100",
+  "interrupted": false,
+  "metrics": {
+    "train_runtime": 533.3705,
+    "train_samples_per_second": 3.0,
+    "train_steps_per_second": 0.187,
+    "total_flos": 1.0683938054827008e+16,
+    "train_loss": 0.16320204734802246,
+    "epoch": 3.0
+  },
+  "eval_reports": {
+    "after": {
+      "eval_loss": 0.1716230809688568,
+      "eval_runtime": 14.6393,
+      "eval_samples_per_second": 54.716,
+      "eval_steps_per_second": 6.899,
+      "eval_entropy": 0.1682142438274799,
+      "eval_mean_token_accuracy": 0.9385605755418834,
+      "eval_num_tokens": 111793.0,
+      "epoch": 3.0
+    }
+  },
+  "train_samples": 6398,
+  "eval_samples": 801,
+  "vram_estimate": {
+    "estimated_train_vram_gb": 4.39,
+    "budget_gb": 8.0,
+    "fits_8gb": true
+  },
+  "sft_warmup": "warmup_steps"
+}

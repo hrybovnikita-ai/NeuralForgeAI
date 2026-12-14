@@ -12,7 +12,6 @@ from ai_engine.llm_v3.config import ModelConfig
 from ai_engine.llm_v3.dataset import MODEL_DIR, ROOT
 from ai_engine.llm_v3.generation import generate_tokens
 from ai_engine.llm_v3.model import NeuralForgeLLMV3
-from ai_engine.llm_v3.training import load_checkpoint
 from ai_engine.local_device import pick_local_device
 
 
@@ -43,6 +42,8 @@ class NeuralForgeChatV3:
         ckpt = torch.load(path, map_location="cpu", weights_only=False)
         cfg_dict = ckpt.get("model_config") or {}
         self.model_cfg = ModelConfig(**cfg_dict) if cfg_dict else ModelConfig()
+        if self.tokenizer.get_vocab_size() != self.model_cfg.vocab_size:
+            raise ValueError("Tokenizer vocabulary size does not match the checkpoint")
         ckpt_tok = ckpt.get("tokenizer_fingerprint")
         if ckpt_tok:
             from ai_engine.llm_v3.integrity import tokenizer_fingerprint
@@ -51,10 +52,12 @@ class NeuralForgeChatV3:
             if current != ckpt_tok:
                 raise ValueError(
                     "Tokenizer fingerprint mismatch between checkpoint and "
-                    f"{tok_path}. Retrain or restore the matching tokenizer.json."
+                    f"{tok_path}. Restore the matching tokenizer.json."
                 )
         self.model = NeuralForgeLLMV3(self.model_cfg)
-        load_checkpoint(path, self.model, map_location="cpu")
+        # Use the exact snapshot whose tokenizer and configuration we checked.
+        self.model.load_state_dict(ckpt["model_state"])
+        del ckpt
         self.model.to(self.device)
         self.model.eval()
 

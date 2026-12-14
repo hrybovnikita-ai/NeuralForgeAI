@@ -1,0 +1,89 @@
+.inf {
+  --violet: #a855f7;
+  --neon: #a3e635;
+  color-scheme: dark;
+  font-size: 14px;
+  line-height: 1.5;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.inf-stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.inf section {
+  padding: clamp(16px, 2cqw, 26px);
+  border: 1px solid #ffffff15;
+  background: #121216;
+  border-radius: 20px;
+  min-width: 0;
+}
+.inf .inf-overview {
+  background: radial-gradient(ellipse at 12% 0%, #a855f72b, transparent 65%), #141318;
+  border-radius: 25px;
+  border-color: #a855f73d;
+}
+.inf-line, .inf h3, .inf button, .inf .inf-switch, .inf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.inf-line { justify-content: space-between; flex-wrap: wrap; }
+.inf h3 { font-size: 16px; letter-spacing: -.025em; margin: 0; }
+.inf svg.lucide { width: 18px; height: 18px; flex: none; }
+.inf h3 svg, .inf-model svg, .inf .inf-purple { color: #c990ff; }
+.inf .inf-green, .inf-stats div:nth-child(2) strong { color: var(--neon); }
+.inf small, .inf p { color: #aba9b7; font-size: 13px; margin: 0; }
+.inf [role=alert] { color: #fda4af; }
+.inf-stats { display: grid; grid-template-columns: repeat(5, 1fr) 1.6fr; gap: 14px; }
+.inf-stats div { display: grid; align-content: space-between; gap: 4px; }
+.inf-stats strong { font-size: 25px; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.inf-stats div:last-child strong { font-size: 18px; }
+.inf button {
+  background: #222229;
+  padding: 10px 16px;
+  border-radius: 15px;
+  border: 1px solid #ffffff12;
+  font-weight: 600;
+  font-size: 13px;
+  transition: background .16s;
+}
+.inf button:enabled { cursor: pointer; }
+.inf button:hover:enabled { background: #383442; }
+.inf button:disabled { opacity: .52; }
+.inf button.inf-primary { background: var(--neon); color: #101407; }
+.inf button.inf-primary:enabled:hover { background: #bbf361; }
+.inf-tabs { padding: 4px; background: #09090d; border-radius: 20px; gap: 2px; }
+.inf-tabs button { background: transparent; color: #acaab4; border-color: transparent; }
+.inf-tabs button[aria-pressed=true] { background: #a855f733; color: #d8b4fe; border-color: #a855f755; }
+.inf-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr); gap: 18px; }
+.inf-resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.inf-fields { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; align-items: end; }
+.inf fieldset { border: 0; margin: 0; padding: 0; }
+.inf label { display: grid; gap: 8px; font-size: 13px; color: #cfccd9; }
+.inf textarea, .inf input[type=number], .inf select, .inf-output {
+  width: 100%;
+  min-width: 0;
+  background: #0b0b0f;
+  border-radius: 15px;
+  padding: 12px 14px;
+  color: #efedf6;
+  font-size: 14px;
+  border: 1px solid #ffffff1c;
+}
+.inf textarea { resize: vertical; line-height: 1.6; }
+.inf input { accent-color: var(--violet); margin: 0; }
+.inf input[type=range] { width: 100%; cursor: pointer; }
+.inf input[type=checkbox] { accent-color: var(--neon); width: 18px; height: 18px; }
+.inf .inf-model select { flex: 1 1 240px; }
+.inf-output { white-space: pre-wrap; min-height: 125px; max-height: 460px; overflow: auto; }
+.inf progress { width: 100%; height: 10px; accent-color: var(--violet); }
+.inf output { font-size: 18px; font-weight: 600; }
+@container (max-width: 800px) {
+  .inf-grid { grid-template-columns: minmax(0,1fr); }
+  .inf-stats { grid-template-columns: repeat(3, 1fr); }
+}
+@container (max-width: 500px) {
+  .inf button { padding: 9px 11px; }
+  .inf-model > svg { display: none; }
+  .inf .inf-model select { flex-basis: 100%; }
+  .inf-fields { grid-template-columns: 1fr; }
+  .inf-stats { grid-template-columns: repeat(2, 1fr); }
+}

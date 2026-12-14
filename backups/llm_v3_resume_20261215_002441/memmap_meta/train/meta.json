@@ -1,0 +1,11 @@
+{
+  "num_tokens": 30995452,
+  "num_documents": 10642,
+  "dtype": "<class 'numpy.int32'>",
+  "vocab_size": 16384,
+  "tokenizer_path": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\llm_v3\\tokenizer.json",
+  "source_files": [
+    "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\llm_v3_hq\\train.jsonl"
+  ],
+  "fingerprint": "b10a0c0550bd23a6a99b6538480801081886c34e429b3bf2b3855e6cd109602e"
+}

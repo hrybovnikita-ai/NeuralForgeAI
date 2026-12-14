@@ -1,0 +1,21 @@
+{
+  "steps": 1022,
+  "best_val_loss": 5.182901756040426,
+  "unique_params": 46150144,
+  "stopped_early": false,
+  "interrupted": true,
+  "checkpoint_dir": "D:\\Users\\\u041d\u0438\u043a\u0438\u0442\u0430\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\llm_v3",
+  "dataset_fingerprint": "812e51889b1d4ec58f4b23a84e264fc9ecd8e3af2f17fbeda31a87e8917173d1",
+  "val_fingerprint": "6b1c273435217c2d7eebc32fd2f7b2cae4aa6ebc45b7dda56a237c0a9ee61480",
+  "tokenizer_fingerprint": "36c0812fda82dca93f39fc99829fdf386e9d495b167670d7f339da90986d0c6d",
+  "elapsed_sec": 25.291026599999896,
+  "peak_vram_gb": 1.3520164489746094,
+  "eval_after": {
+    "hit_rate": 0.2222222222222222,
+    "perplexity": 604.6596259318144
+  },
+  "eval_reports": {
+    "before": true,
+    "after": true
+  }
+}

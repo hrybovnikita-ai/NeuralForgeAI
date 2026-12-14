@@ -18,6 +18,7 @@ from ai_engine.training_jobs import TrainingJobManager
 from ai_engine.provider_gateway import ProviderGateway
 
 from backend.ai_api import router as ai_router
+from backend.inference_api import InferenceAPI, router as inference_router
 from backend.llm_training_api import router as llm_training_router
 from backend.vision_api import router as vision_router
 from backend.evaluation_api import router as evaluation_router
@@ -250,12 +251,14 @@ def create_app(
 
     # Lazy initialization via /api/ai/rag*
     application.state.rag_service = None
+    application.state.inference = InferenceAPI()
 
     # ======================================
     # API ROUTERS
     # ======================================
 
     application.include_router(ai_router)
+    application.include_router(inference_router)
 
     application.include_router(llm_training_router)
 

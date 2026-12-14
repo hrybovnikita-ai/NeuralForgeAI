@@ -1,0 +1,812 @@
+{
+ "prompts": [
+  {
+   "model": "base",
+   "id": "m1",
+   "lang": "en",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "The average speed of the train can be calculated using the formula:\n\n\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]\n\nGiven that the train travels 180 km in 2.5 hours, we can plug these values into the formula:\n\n\\[ \\text{Average Speed} = \\frac{180 \\text{ km}}{2.5 \\text{ hours}} \\]\n\n\\[ \\text{Average Speed} = 72 \\text{ km/h} \\]\n\nSo, the average speed of the train is 72 km/h."
+  },
+  {
+   "model": "base",
+   "id": "m2",
+   "lang": "en",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "To solve the expression \\(17 \\times 23 - 100\\), you first multiply 17 by 23:\n\n\\(17 \\times 23 = 391\\)\n\nThen subtract 100 from the result:\n\n\\(391 - 100 = 291\\)\n\nSo, \\(17 \\times 23 - 100 = 291\\)."
+  },
+  {
+   "model": "base",
+   "id": "m3",
+   "lang": "ru",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Давайте разберем это пошагово:\n\n1) Маши было 45 яблок.\n2) Она отдала подруге треть своих яблок:\n   45 : 3 = 15 яблок отдали.\n3) После этого у Маши осталось:\n   45 - 15 = 30 яблок.\n4) Затем она купила ещё 12 яблок:\n   30 + 12 = 42 яблок.\n\nТаким образом, после всех действий у Маши стало 42 яблока."
+  },
+  {
+   "model": "base",
+   "id": "m4",
+   "lang": "ru",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Для нахождения x в уравнении 3x + 7 = 34, нужно выполнить следующие шаги:\n\n1) Уменьшаем обе части уравнения на 7:\n   3x + 7 - 7 = 34 - 7\n   3x = 27\n\n2) Делим обе части на 3:\n   3x ÷ 3 = 27 ÷ 3\n   x = 9\n\nТаким образом, x = 9."
+  },
+  {
+   "model": "base",
+   "id": "m5",
+   "lang": "uk",
+   "cat": "math",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Щоб обчислити площу прямокутника, потрібно множити довжину сторони на ширину сторони. Вибачте, але у вашому випадку дані не дозволяють обчислити площу прямокутника, оскільки немає ширини сторони. Для того щоб знайти площу, потрібно знати лише одну сторону."
+  },
+  {
+   "model": "base",
+   "id": "m6",
+   "lang": "uk",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "15% від 240 дорівнює 36. Розрахунок: 240 * 15/100 = 36."
+  },
+  {
+   "model": "base",
+   "id": "c1",
+   "lang": "en",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Certainly! Below is a Python function named `is_palindrome` that checks whether a given string reads the same forwards and backwards, ignoring case sensitivity:\n\n```python\ndef is_palindrome(s):\n    # Convert the string to lowercase to ignore case sensitivity\n    s = s.lower()\n    \n    # Check if the string is equal to its reverse\n    return s == s[::-1]\n\n# Example usage:\nprint(is_palindrome(\"Racecar\"))  # Output: True\nprint(is_palindrome(\"Hello\"))    # Output: False\nprint(is_palindrome(\"A man a plan a canal Panama\"))  # Output: True\n```\n\nThis function works by first converting the input string to lowercase to ensure that the comparison is case-insensitive. Then, it checks if the string is equal to its reverse (`s[::-1]`). If they are the same, the function returns `True`, indicating that the string is a palindrome; otherwise, it returns `False`."
+  },
+  {
+   "model": "base",
+   "id": "c2",
+   "lang": "en",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "The SQL keyword GROUP BY is used to sort and aggregate rows in a table based on one or more columns, typically for summarizing data."
+  },
+  {
+   "model": "base",
+   "id": "c3",
+   "lang": "ru",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Конечно! Вот пример функции на Python, которая принимает список чисел и возвращает их сумму квадратов:\n\n```python\ndef sum_of_squares(numbers):\n    return sum(x**2 for x in numbers)\n\n# Пример использования:\nnumbers = [1, 2, 3, 4]\nresult = sum_of_squares(numbers)\nprint(result)  # Вывод: 30 (1^2 + 2^2 + 3^2 + 4^2 = 1 + 4 + 9 + 16 = 30)\n```\n\nЭта функция использует генераторное выражение для вычисления суммы квадратов всех элементов в списке `numbers`."
+  },
+  {
+   "model": "base",
+   "id": "c4",
+   "lang": "ru",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "В Python, список и кортеж используются для хранения наборов данных, но они имеют несколько различий:\n\n1. Список:\n   - Может изменяться во время выполнения программы.\n   - Можно добавлять, удалять или менять элементы.\n   - Неупорядоченный тип данных.\n\n2. Кортеж:\n   - Неизменяемый тип данных.\n   - Не может быть изменен во время выполнения программы.\n   - Используется для хранения данных, которые не нужно менять.\n\n3. Операции доступа:\n   - В списке можно обращаться к элементам по индексу.\n   - В кортеже также доступны индексы, но их значение не меняется.\n\n4. Пример использования:\n   - Список: `my_list = [1, 2, 3]`\n   - Кортеж: `my"
+  },
+  {
+   "model": "base",
+   "id": "c5",
+   "lang": "uk",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Для написання функції факторіалу (factorial) за допомогою рекурсії у Python, потрібно використати цикл for або генератор списків для обчислення факторіалу за допомогою циклу while. Ось приклад коду:\n\n```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)\n\n# Перевірка на коректність\nprint(factorial(5))  # Виведе 120\n```\n\nЦей код використовує рекурсію для обчислення факторіалу. Якщо число n дорівнює 0, факторіал є 1. В іншому випадку факторі"
+  },
+  {
+   "model": "base",
+   "id": "c6",
+   "lang": "uk",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Метод `append()` в Python додає елемент до кінця списку. Щодо конкретного коду:\n\n```python\nmy_list = [1, 2, 3]\nmy_list.append(4)\nprint(my_list)  # Виведе: [1, 2, 3, 4]\n```\n\nЦей код додає елемент `4` до списку `my_list`, що зберігається у кінці списку.\n\nМетод `append()` не використовується для додавання елементів до початку списку, але для додавання елементів до кінця."
+  },
+  {
+   "model": "base",
+   "id": "g1",
+   "lang": "en",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "The chemical symbol for gold is Au."
+  },
+  {
+   "model": "base",
+   "id": "g2",
+   "lang": "en",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "George Orwell wrote the novel \"1984\"."
+  },
+  {
+   "model": "base",
+   "id": "g3",
+   "lang": "ru",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Самая длинная река в Европе - это Днепр. Она протянулась более 2300 километров и начинается в Карпатских горах на Украине."
+  },
+  {
+   "model": "base",
+   "id": "g4",
+   "lang": "ru",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Человек впервые полетел в космос 21 апреля 1961 года. Это был полет Юрия Гагарина на борту СС \"Восток\"."
+  },
+  {
+   "model": "base",
+   "id": "g5",
+   "lang": "uk",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "Столиця Канади - Торонто."
+  },
+  {
+   "model": "base",
+   "id": "g6",
+   "lang": "uk",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "У Сонячної системі є 8 планет: Меркури, Венера, Земля, Марс, Юпитер, Сатурн, Уран і Нептун."
+  },
+  {
+   "model": "base",
+   "id": "i1",
+   "lang": "en",
+   "cat": "instruction",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Here is a bulleted list of three primary colors:\n\n- Red\n- Blue\n- Yellow"
+  },
+  {
+   "model": "base",
+   "id": "i2",
+   "lang": "en",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "```json\n{\n  \"city\": \"Tokyo\",\n  \"country\": \"Japan\"\n}\n```"
+  },
+  {
+   "model": "base",
+   "id": "i3",
+   "lang": "ru",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "Синий."
+  },
+  {
+   "model": "base",
+   "id": "i4",
+   "lang": "ru",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "Зима, весна, лето."
+  },
+  {
+   "model": "base",
+   "id": "i5",
+   "lang": "uk",
+   "cat": "instruction",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Ні. Вода не може бути мокрею, оскільки мокристь - це физико-химічна особистості, а не експонування."
+  },
+  {
+   "model": "base",
+   "id": "i6",
+   "lang": "uk",
+   "cat": "instruction",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "1. Осінь - це сезон, в який приймається світлість і сонячні сутні. Вона починається з початку жовтого кварталу та закінчується наступним місяцем.\n2. Осінь - це сезон, що приймається підкресленняючим чи \"осінським\" форматом. Вона характеризується теплом, ліпкістю та багатством природи."
+  },
+  {
+   "model": "lora_v1",
+   "id": "m1",
+   "lang": "en",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "The train's average speed is 72 km/h."
+  },
+  {
+   "model": "lora_v1",
+   "id": "m2",
+   "lang": "en",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "17 * 23 = 391, so 391 - 100 = 291."
+  },
+  {
+   "model": "lora_v1",
+   "id": "m3",
+   "lang": "ru",
+   "cat": "math",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "Маши стало 39 яблок."
+  },
+  {
+   "model": "lora_v1",
+   "id": "m4",
+   "lang": "ru",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "3x = 27, следовательно x = 9."
+  },
+  {
+   "model": "lora_v1",
+   "id": "m5",
+   "lang": "uk",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Площа прямокутника буде мінус мінус 8 * 13 = 104平方см."
+  },
+  {
+   "model": "lora_v1",
+   "id": "m6",
+   "lang": "uk",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "15% від 240 буде 36."
+  },
+  {
+   "model": "lora_v1",
+   "id": "c1",
+   "lang": "en",
+   "cat": "code",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "def is_palindrome(s):\n    return s == s.lower().reverse()"
+  },
+  {
+   "model": "lora_v1",
+   "id": "c2",
+   "lang": "en",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "GROUP BY groups rows that have equal values in specified columns so that results are summed or averaged per group."
+  },
+  {
+   "model": "lora_v1",
+   "id": "c3",
+   "lang": "ru",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "def sum_of_squares(nums):\n    return sum(x**2 for x in nums)"
+  },
+  {
+   "model": "lora_v1",
+   "id": "c4",
+   "lang": "ru",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Список (list) — это изменяемый тип данных, а кортеж (tuple) — неизменный."
+  },
+  {
+   "model": "lora_v1",
+   "id": "c5",
+   "lang": "uk",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "def factorial(n):\n    if n == 0:\n        return 1\n    else:\n        return n * factorial(n-1)"
+  },
+  {
+   "model": "lora_v1",
+   "id": "c6",
+   "lang": "uk",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "append додає елемент до списку."
+  },
+  {
+   "model": "lora_v1",
+   "id": "g1",
+   "lang": "en",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "The chemical symbol for gold is Au."
+  },
+  {
+   "model": "lora_v1",
+   "id": "g2",
+   "lang": "en",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "George Orwell wrote the novel '1984'."
+  },
+  {
+   "model": "lora_v1",
+   "id": "g3",
+   "lang": "ru",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "Самая длинная река в Европе - Днепр."
+  },
+  {
+   "model": "lora_v1",
+   "id": "g4",
+   "lang": "ru",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "1961."
+  },
+  {
+   "model": "lora_v1",
+   "id": "g5",
+   "lang": "uk",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "Столиця Канади — Торонто."
+  },
+  {
+   "model": "lora_v1",
+   "id": "g6",
+   "lang": "uk",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Сонячний спуск мінімум 8 планет: Меркуриї, Венеры, Землі, Нітериї, Пенетра, Аттёлі, Гесоті и Юпитер."
+  },
+  {
+   "model": "lora_v1",
+   "id": "i1",
+   "lang": "en",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "- Red\n- Blue\n- Yellow"
+  },
+  {
+   "model": "lora_v1",
+   "id": "i2",
+   "lang": "en",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "{\n  \"city\": \"Tokyo\",\n  \"country\": \"Japan\"\n}"
+  },
+  {
+   "model": "lora_v1",
+   "id": "i3",
+   "lang": "ru",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "Синий."
+  },
+  {
+   "model": "lora_v1",
+   "id": "i4",
+   "lang": "ru",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "Зима, лето, осень."
+  },
+  {
+   "model": "lora_v1",
+   "id": "i5",
+   "lang": "uk",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Ні"
+  },
+  {
+   "model": "lora_v1",
+   "id": "i6",
+   "lang": "uk",
+   "cat": "instruction",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Осінь — це вітаємої сезон."
+  },
+  {
+   "model": "lora_v2",
+   "id": "m1",
+   "lang": "en",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "72"
+  },
+  {
+   "model": "lora_v2",
+   "id": "m2",
+   "lang": "en",
+   "cat": "math",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "401"
+  },
+  {
+   "model": "lora_v2",
+   "id": "m3",
+   "lang": "ru",
+   "cat": "math",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "39"
+  },
+  {
+   "model": "lora_v2",
+   "id": "m4",
+   "lang": "ru",
+   "cat": "math",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "x = 21"
+  },
+  {
+   "model": "lora_v2",
+   "id": "m5",
+   "lang": "uk",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "104"
+  },
+  {
+   "model": "lora_v2",
+   "id": "m6",
+   "lang": "uk",
+   "cat": "math",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "36"
+  },
+  {
+   "model": "lora_v2",
+   "id": "c1",
+   "lang": "en",
+   "cat": "code",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "def is_palindrome(s):\n return s == s.lower().replace(' ', '').replace(',', '').replace('.', '')"
+  },
+  {
+   "model": "lora_v2",
+   "id": "c2",
+   "lang": "en",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "GROUP BY aggregates rows that have the same values in specified columns."
+  },
+  {
+   "model": "lora_v2",
+   "id": "c3",
+   "lang": "ru",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "def sum_of_squares(nums):\n return sum(x ** 2 for x in nums)"
+  },
+  {
+   "model": "lora_v2",
+   "id": "c4",
+   "lang": "ru",
+   "cat": "code",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "Список доступен только по id."
+  },
+  {
+   "model": "lora_v2",
+   "id": "c5",
+   "lang": "uk",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "def factorial(n):\n if n == 0:\n return 1\n else:\n return n * factorial(n - 1)"
+  },
+  {
+   "model": "lora_v2",
+   "id": "c6",
+   "lang": "uk",
+   "cat": "code",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Додавання елемента до кінця списку."
+  },
+  {
+   "model": "lora_v2",
+   "id": "g1",
+   "lang": "en",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "Au"
+  },
+  {
+   "model": "lora_v2",
+   "id": "g2",
+   "lang": "en",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "George Orwell wrote the novel '1984'."
+  },
+  {
+   "model": "lora_v2",
+   "id": "g3",
+   "lang": "ru",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "Водяная."
+  },
+  {
+   "model": "lora_v2",
+   "id": "g4",
+   "lang": "ru",
+   "cat": "general",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "1961 году."
+  },
+  {
+   "model": "lora_v2",
+   "id": "g5",
+   "lang": "uk",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Київ (точно так як в інших мовах)."
+  },
+  {
+   "model": "lora_v2",
+   "id": "g6",
+   "lang": "uk",
+   "cat": "general",
+   "ok": false,
+   "lang_ok": false,
+   "answer": "27"
+  },
+  {
+   "model": "lora_v2",
+   "id": "i1",
+   "lang": "en",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "- red\n- blue\n- yellow"
+  },
+  {
+   "model": "lora_v2",
+   "id": "i2",
+   "lang": "en",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": true,
+   "answer": "{\n  \"city\": \"Tokyo\",\n  \"country\": \"Japan\"\n}"
+  },
+  {
+   "model": "lora_v2",
+   "id": "i3",
+   "lang": "ru",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "синего."
+  },
+  {
+   "model": "lora_v2",
+   "id": "i4",
+   "lang": "ru",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "зима, весна, лето"
+  },
+  {
+   "model": "lora_v2",
+   "id": "i5",
+   "lang": "uk",
+   "cat": "instruction",
+   "ok": true,
+   "lang_ok": false,
+   "answer": "так"
+  },
+  {
+   "model": "lora_v2",
+   "id": "i6",
+   "lang": "uk",
+   "cat": "instruction",
+   "ok": false,
+   "lang_ok": true,
+   "answer": "Осінь — відмінний сезон, який завжди погано."
+  }
+ ],
+ "test_loss": {
+  "base": [
+   2.2915,
+   0.6546
+  ],
+  "lora_v1": [
+   2.2533,
+   0.7106
+  ],
+  "lora_v2": [
+   0.0447,
+   0.996
+  ]
+ },
+ "prompt_set": [
+  [
+   "m1",
+   "en",
+   "math",
+   "A train travels 180 km in 2.5 hours. What is its average speed in km/h? Give the number."
+  ],
+  [
+   "m2",
+   "en",
+   "math",
+   "What is 17 * 23 - 100?"
+  ],
+  [
+   "m3",
+   "ru",
+   "math",
+   "У Маши было 45 яблок, она отдала треть подруге, а потом купила ещё 12. Сколько яблок у неё стало?"
+  ],
+  [
+   "m4",
+   "ru",
+   "math",
+   "Найди x: 3x + 7 = 34."
+  ],
+  [
+   "m5",
+   "uk",
+   "math",
+   "Прямокутник має сторони 8 см і 13 см. Яка його площа в квадратних сантиметрах?"
+  ],
+  [
+   "m6",
+   "uk",
+   "math",
+   "Скільки буде 15% від 240?"
+  ],
+  [
+   "c1",
+   "en",
+   "code",
+   "Write a Python function is_palindrome(s) that returns True if the string reads the same backwards, ignoring case."
+  ],
+  [
+   "c2",
+   "en",
+   "code",
+   "What does the SQL keyword GROUP BY do? Answer in one sentence."
+  ],
+  [
+   "c3",
+   "ru",
+   "code",
+   "Напиши функцию на Python, которая возвращает сумму квадратов чисел из списка."
+  ],
+  [
+   "c4",
+   "ru",
+   "code",
+   "Чем список (list) отличается от кортежа (tuple) в Python?"
+  ],
+  [
+   "c5",
+   "uk",
+   "code",
+   "Напиши на Python функцію factorial(n) з використанням рекурсії."
+  ],
+  [
+   "c6",
+   "uk",
+   "code",
+   "Що робить метод append у списках Python?"
+  ],
+  [
+   "g1",
+   "en",
+   "general",
+   "What is the chemical symbol for gold?"
+  ],
+  [
+   "g2",
+   "en",
+   "general",
+   "Who wrote the novel '1984'?"
+  ],
+  [
+   "g3",
+   "ru",
+   "general",
+   "Какая самая длинная река в Европе?"
+  ],
+  [
+   "g4",
+   "ru",
+   "general",
+   "В каком году человек впервые полетел в космос?"
+  ],
+  [
+   "g5",
+   "uk",
+   "general",
+   "Яка столиця Канади?"
+  ],
+  [
+   "g6",
+   "uk",
+   "general",
+   "Скільки планет у Сонячній системі?"
+  ],
+  [
+   "i1",
+   "en",
+   "instruction",
+   "List exactly three primary colors as a bulleted list, nothing else."
+  ],
+  [
+   "i2",
+   "en",
+   "instruction",
+   "Reply with valid JSON only, with keys \"city\" and \"country\", for the capital of Japan."
+  ],
+  [
+   "i3",
+   "ru",
+   "instruction",
+   "Ответь одним словом: какого цвета небо в ясный день?"
+  ],
+  [
+   "i4",
+   "ru",
+   "instruction",
+   "Перечисли ровно три времени года через запятую, без пояснений."
+  ],
+  [
+   "i5",
+   "uk",
+   "instruction",
+   "Відповідай лише \"так\" або \"ні\": чи є вода мокрою?"
+  ],
+  [
+   "i6",
+   "uk",
+   "instruction",
+   "Напиши рівно два речення про осінь."
+  ]
+ ]
+}

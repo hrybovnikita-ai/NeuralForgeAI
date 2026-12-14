@@ -1,4 +1,3 @@
-
 import {
   lazy,
   Suspense,
@@ -38,6 +37,12 @@ const EvaluationDashboard = lazy(() =>
   import('./components/EvaluationDashboard').then(module => ({
     default: module.EvaluationDashboard,
   })),
+)
+
+const InferenceDashboard = lazy(() => import('./components/InferenceDashboard'))
+
+const TrainingMonitorDashboard = lazy(() =>
+  import('./components/TrainingMonitorDashboard'),
 )
 
 const RAGEvaluationDashboard = lazy(() =>
@@ -179,6 +184,16 @@ const pageInfo: Record<
   'training-recovery': {
     title: 'Training Recovery',
     subtitle: 'Checkpoint management and safe training recovery',
+  },
+
+  inference: {
+    title: 'Inference Dashboard',
+    subtitle: 'Generate text, inspect GPU memory and benchmark local models',
+  },
+
+  'training-monitor': {
+    title: 'Training Monitor',
+    subtitle: 'Real-time GPU monitoring and checkpoint analytics',
   },
 
   evaluation: {
@@ -577,6 +592,16 @@ export default function App() {
 
                 {activePage === 'training-recovery' && (
                   <TrainingRecoveryDashboard />
+                )}
+
+                {activePage === 'inference' && (
+                  <InferenceDashboard baseUrl={apiBaseUrl} refreshInterval={refreshInterval} />
+                )}
+
+                {/* TRAINING MONITOR */}
+
+                {activePage === 'training-monitor' && (
+                  <TrainingMonitorDashboard />
                 )}
 
                 {/* DATASETS */}

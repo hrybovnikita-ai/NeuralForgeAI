@@ -1,0 +1,56 @@
+﻿........................F..F............................................ [ 23%]
+........................................................................ [ 46%]
+........................................................................ [ 69%]
+........................................................................ [ 93%]
+.....................                                                    [100%]
+================================== FAILURES ===================================
+___________________________ test_peft_config_builds ___________________________
+
+    def test_peft_config_builds():
+>       peft_cfg = build_peft_config(QwenLoraConfig())
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ai_engine\qwen_lora\test_qwen_lora.py:35: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+cfg = QwenLoraConfig(model_id='Qwen/Qwen2.5-1.5B-Instruct', output_dir='models/qwen25_1_5b_lora', dataset_dir='datasets/qwen...roj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj'), use_qlora=False, bf16=True, gradient_checkpointing=True, seed=42)
+
+    def build_peft_config(cfg: QwenLoraConfig):
+>       from peft import LoraConfig, TaskType
+E       ModuleNotFoundError: No module named 'peft'
+
+ai_engine\qwen_lora\train.py:22: ModuleNotFoundError
+_________________ test_sft_config_uses_warmup_steps_not_ratio _________________
+
+tmp_path = WindowsPath('C:/Users/Никита/AppData/Local/Temp/pytest-of-Никита/pytest-38/test_sft_config_uses_warmup_st0')
+
+    def test_sft_config_uses_warmup_steps_not_ratio(tmp_path: Path):
+        """TRL 1.20 / Transformers 5.x: warmup_ratio is unsupported; warmup_steps only."""
+        import dataclasses
+    
+>       from trl import SFTConfig
+E       ModuleNotFoundError: No module named 'trl'
+
+ai_engine\qwen_lora\test_qwen_lora.py:59: ModuleNotFoundError
+============================== warnings summary ===============================
+tests/test_advanced_training.py::test_advanced_algorithms_train_persist_and_predict[xgboost]
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:357: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+tests/test_advanced_training.py::test_shap_explanation_returns_ranked_local_feature_values
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\shap\plots\colors\_colors.py:47: PendingDeprecationWarning: The set_bad function will be deprecated in a future version. Use cmap.with_extremes(bad=...) or Colormap(bad=...) instead.
+    red_blue.set_bad(gray_rgb.tolist(), 1.0)
+
+tests/test_advanced_training.py::test_shap_explanation_returns_ranked_local_feature_values
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\shap\plots\colors\_colors.py:48: PendingDeprecationWarning: The set_over function will be deprecated in a future version. Use cmap.with_extremes(over=...) or Colormap(over=...) instead.
+    red_blue.set_over(gray_rgb.tolist(), 1.0)
+
+tests/test_advanced_training.py::test_shap_explanation_returns_ranked_local_feature_values
+  D:\Users\Никита\Desktop\Nikita_Hrybov\.venv\Lib\site-packages\shap\plots\colors\_colors.py:49: PendingDeprecationWarning: The set_under function will be deprecated in a future version. Use cmap.with_extremes(under=...) or Colormap(under=...) instead.
+    red_blue.set_under(gray_rgb.tolist(), 1.0)  # "under" is incorrectly used instead of "bad" in the scatter plot
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED ai_engine/qwen_lora/test_qwen_lora.py::test_peft_config_builds - Modul...
+FAILED ai_engine/qwen_lora/test_qwen_lora.py::test_sft_config_uses_warmup_steps_not_ratio
+2 failed, 307 passed, 4 warnings in 44.47s

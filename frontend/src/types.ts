@@ -19,6 +19,7 @@ export type PageId =
   | 'playground'
   | 'training-recovery'
   | 'training-monitor'
+  | 'inference'
   | 'vision-studio'
   | 'registry'
   | 'history'

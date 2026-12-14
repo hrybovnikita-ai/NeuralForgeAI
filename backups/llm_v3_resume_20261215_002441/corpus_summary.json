@@ -1,0 +1,78 @@
+{
+  "train_documents_added": 2236,
+  "validation_documents_added": 273,
+  "domains_added": {
+    "programming": 3,
+    "mathematics": 503,
+    "general_knowledge": 2003
+  },
+  "languages_added": {
+    "en": 1503,
+    "ru": 503,
+    "uk": 503
+  },
+  "bucket_split": {
+    "en|programming": {
+      "train": 1,
+      "val": 0
+    },
+    "en|mathematics": {
+      "train": 448,
+      "val": 53
+    },
+    "en|general_knowledge": {
+      "train": 879,
+      "val": 122
+    },
+    "ru|programming": {
+      "train": 1,
+      "val": 0
+    },
+    "ru|mathematics": {
+      "train": 1,
+      "val": 0
+    },
+    "ru|general_knowledge": {
+      "train": 456,
+      "val": 45
+    },
+    "uk|programming": {
+      "train": 1,
+      "val": 0
+    },
+    "uk|mathematics": {
+      "train": 1,
+      "val": 0
+    },
+    "uk|general_knowledge": {
+      "train": 448,
+      "val": 53
+    }
+  },
+  "val_ratio": 0.1,
+  "append": true,
+  "output_dir": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\llm_v3_hq",
+  "licenses": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\llm_v3_hq\\licenses.json",
+  "memmap_train": {
+    "num_tokens": 30995452,
+    "num_documents": 10642,
+    "dtype": "<class 'numpy.int32'>",
+    "vocab_size": 16384,
+    "tokenizer_path": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\llm_v3\\tokenizer.json",
+    "source_files": [
+      "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\llm_v3_hq\\train.jsonl"
+    ],
+    "fingerprint": "b10a0c0550bd23a6a99b6538480801081886c34e429b3bf2b3855e6cd109602e"
+  },
+  "memmap_validation": {
+    "num_tokens": 3447884,
+    "num_documents": 1191,
+    "dtype": "<class 'numpy.int32'>",
+    "vocab_size": 16384,
+    "tokenizer_path": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\llm_v3\\tokenizer.json",
+    "source_files": [
+      "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\datasets\\llm_v3_hq\\validation.jsonl"
+    ],
+    "fingerprint": "6b1c273435217c2d7eebc32fd2f7b2cae4aa6ebc45b7dda56a237c0a9ee61480"
+  }
+}

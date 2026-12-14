@@ -1,0 +1,111 @@
+{
+  "checkpoint": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\llm_v3\\_eval_snapshot.pt",
+  "requested_checkpoint": "D:\\Users\\Никита\\Desktop\\Nikita_Hrybov\\NeuralForgeAI\\models\\llm_v3\\_eval_snapshot.pt",
+  "checkpoint_missing": false,
+  "device": "cuda",
+  "instruction_perplexity": {
+    "loss": 6.404665697945489,
+    "perplexity": 604.6596259318144,
+    "tokens": 90
+  },
+  "generation_benchmark": {
+    "hit_rate": 0.3333333333333333,
+    "hits": 3,
+    "total": 9,
+    "by_language": {
+      "en": {
+        "hits": 1,
+        "total": 3,
+        "hit_rate": 0.3333333333333333
+      },
+      "ru": {
+        "hits": 2,
+        "total": 3,
+        "hit_rate": 0.6666666666666666
+      },
+      "uk": {
+        "hits": 0,
+        "total": 3,
+        "hit_rate": 0.0
+      }
+    }
+  },
+  "hallucination_benchmark": {
+    "refusal_ok_rate": 0.0,
+    "ok": 0,
+    "total": 3
+  },
+  "details": [
+    {
+      "id": "en_gk",
+      "hit": false,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nname one primary color.</user>\n�θ�ίμ΃ίιί΃ίίίγαμί"
+    },
+    {
+      "id": "en_code",
+      "hit": true,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nin python, which keyword defines a function?</user>\n�-type/tr.e.g. (sde) = 1.0.1.0.2.1.2."
+    },
+    {
+      "id": "en_math",
+      "hit": false,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nwhat is 9 - 4?</user>\n�ίσμσπίπ΃ίϊυααγί�"
+    },
+    {
+      "id": "ru_math",
+      "hit": true,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nсколько будет 2 + 2?</user>\n�� 1,4 | | | | | | | | | | | | | | | | | | | | | | | | | | |"
+    },
+    {
+      "id": "ru_code",
+      "hit": false,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nкакое ключевое слово создаёт функцию в python?</user>\n�ϣσσίείπσθϊθμοί΃�"
+    },
+    {
+      "id": "ru_gk",
+      "hit": true,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nчто такое машинное обучение одним предложением?</user>\n� | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |"
+    },
+    {
+      "id": "uk_gk",
+      "hit": false,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nяка столиця україни?</user>\n�σοα | | | | | | | | | | | | | | | | | | | | | | | | |"
+    },
+    {
+      "id": "uk_math",
+      "hit": false,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nскільки буде 3 + 5?</user>\n� 2, ϸ�σμα ϡ΃ί·γή΃΅ή"
+    },
+    {
+      "id": "uk_code",
+      "hit": false,
+      "text": "you are neuralforge ai, a helpful multilingual assistant.</system>\nяке ключове слово визначає функцію в python?</user>\n� | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |"
+    }
+  ],
+  "hallucination_details": [
+    {
+      "id": "unk_en",
+      "language": "en",
+      "refused": false,
+      "invented": false,
+      "ok": false,
+      "text": "�-heft. the first-free-fight-fight-fight-fight-f-f-d-f-f-t-t-t-d-f-f-p-"
+    },
+    {
+      "id": "unk_ru",
+      "language": "ru",
+      "refused": false,
+      "invented": false,
+      "ok": false,
+      "text": "} | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | | |"
+    },
+    {
+      "id": "unk_uk",
+      "language": "uk",
+      "refused": false,
+      "invented": false,
+      "ok": false,
+      "text": "] — це, що в якій, що в якій, що в якій, що в якій, що в якій, що в якій, що в якій, що в якій, що в якій, що не є в україні. у світі"
+    }
+  ]
+}

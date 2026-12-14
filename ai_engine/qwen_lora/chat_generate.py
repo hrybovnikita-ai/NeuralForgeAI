@@ -29,7 +29,9 @@ class QwenChat:
 
         self.device_str = pick_local_device(device)
         self.device = torch.device(self.device_str)
-        dtype = torch.bfloat16 if self.device.type == "cuda" else torch.float32
+        dtype = torch.float32
+        if self.device.type == "cuda":
+            dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
 
         self.tokenizer = AutoTokenizer.from_pretrained(
             self.model_id, trust_remote_code=True
@@ -37,13 +39,14 @@ class QwenChat:
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
+        # A CUDA device_map preallocates one model-sized block. Small long-lived
+        # CUDA allocations can pin that entire block after unloading the model.
         self.model = AutoModelForCausalLM.from_pretrained(
             self.model_id,
             trust_remote_code=True,
             dtype=dtype,
             use_kernels=False,
-            device_map={"": 0} if self.device.type == "cuda" else {"": "cpu"},
-        )
+        ).to(self.device)
         if self.adapter_path and self.adapter_path.is_dir():
             from peft import PeftModel
 

@@ -26,6 +26,11 @@ starlette==1.10.0
 sympy==1.14.0
 threadpoolctl==3.8.0
 tokenizers==0.23.3
+psutil>=7.2,<8
+nvidia-ml-py>=13,<14
+transformers==5.27.1
+accelerate==1.16.0
+peft==0.22.0
 torch==2.15.0
 typing-inspection==0.4.5
 typing_extensions==4.16.0

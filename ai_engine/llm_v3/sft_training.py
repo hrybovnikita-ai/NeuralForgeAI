@@ -80,7 +80,9 @@ def train_sft(
         write_json,
     )
 
-    write_seed_instruction_corpus(dataset_dir, expand=True)
+    # Only create the seed corpus when it is missing; never append to (and
+    # thereby silently change the fingerprint of) an existing dataset.
+    write_seed_instruction_corpus(dataset_dir, expand=False)
     if smoke:
         max_steps = min(max_steps, 5)
         grad_accum = min(grad_accum, 2)
@@ -151,6 +153,21 @@ def train_sft(
         file_fingerprint(dataset_dir / "validation.jsonl"),
         tok_fp,
     )
+
+    if resume:
+        # Same guarantee as pretraining: never resume on a different corpus/tokenizer.
+        ckpt_fp = ckpt.get("dataset_fingerprint")
+        if ckpt_fp and ckpt_fp != dataset_fp:
+            raise ValueError(
+                "SFT dataset fingerprint mismatch while resuming: "
+                f"checkpoint={ckpt_fp[:16]}... current={dataset_fp[:16]}..."
+            )
+        ckpt_tok = ckpt.get("tokenizer_fingerprint")
+        if ckpt_tok and ckpt_tok != tok_fp:
+            raise ValueError(
+                "SFT tokenizer fingerprint mismatch while resuming: "
+                f"checkpoint={ckpt_tok[:16]}... current={tok_fp[:16]}..."
+            )
 
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, drop_last=True)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False)

@@ -1,0 +1,801 @@
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 121.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 157.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Compute 16 - 1.", "response": "15", "language": "en", "domain": "mathematics"}
+{"instruction": "Сколько будет 27 + 7?", "response": "34", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write SQL to count rows in `messages_23`.", "response": "SELECT COUNT(*) FROM messages_23;", "language": "en", "domain": "programming"}
+{"instruction": "In one sentence, what is early stopping? Variant 771.", "response": "early stopping is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write SQL to count rows in `messages_21`.", "response": "SELECT COUNT(*) FROM messages_21;", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое scheduler? Variant 37.", "response": "scheduler — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python function named `is_even_18` that returns True if n is even.", "response": "def is_even_18(n):\n return n % 2 == 0", "language": "en", "domain": "programming"}
+{"instruction": "Скільки буде 11 + 29?", "response": "40", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write SQL to count rows in `accounts_35`.", "response": "SELECT COUNT(*) FROM accounts_35;", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 39.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Поясни градієнтний спуск одним реченням. Answer concisely #838.", "response": "Ітеративний метод мінімізації функції втрат.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке data augmentation? Variant 752.", "response": "data augmentation — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке temperature sampling? Variant 566.", "response": "temperature sampling — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 296.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Multiply 16 by 20.", "response": "320", "language": "en", "domain": "mathematics"}
+{"instruction": "Compute 22 - 16.", "response": "6", "language": "en", "domain": "mathematics"}
+{"instruction": "Умножь 10 на 16.", "response": "160", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 6. Пример 88.", "response": "for i in range(1, 7):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке токенізація тексту? Answer concisely #297.", "response": "Розбиття тексту на токени для мовної моделі.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Умножь 24 на 34.", "response": "816", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is the capital of Ukraine? Answer concisely #142.", "response": "Kyiv.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Respond as a careful local AI assistant. What is LoRA?", "response": "LoRA adds low-rank adapters to selected layers so you can fine-tune large models with much less VRAM.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Define precision in classification. (#564)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `square_65`, яка повертає квадрат n.", "response": "def square_65(n):\n return n * n", "language": "uk", "domain": "programming"}
+{"instruction": "What is machine learning? Answer concisely #780.", "response": "Machine learning is a field of AI that learns patterns from data.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Помнож 17 на 32.", "response": "544", "language": "uk", "domain": "mathematics"}
+{"instruction": "Compute 18 - 15.", "response": "3", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 18 - 15.", "response": "3", "language": "ru", "domain": "mathematics"}
+{"instruction": "Обчисли 29 - 15.", "response": "14", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 6. Приклад 28.", "response": "for i in range(1, 7):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши SQL для підрахунку рядків у `files_15`.", "response": "SELECT COUNT(*) FROM files_15;", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши функцию Python `abs_val_178`, которая возвращает модуль n.", "response": "def abs_val_178(n):\n return abs(n)", "language": "ru", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 297.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 8. Пример 378.", "response": "for i in range(1, 9):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке supervised learning? Variant 740.", "response": "supervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 94.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Одним реченням: що таке supervised learning? Variant 440.", "response": "supervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is quantization? Variant 549.", "response": "quantization is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 46.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши функцію Python `minimum_323`, яка повертає менше з двох чисел.", "response": "def minimum_323(a, b):\n return a if a <= b else b", "language": "uk", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 172.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Что такое attention в трансформерах? (#100)", "response": "Механизм взвешивания релевантности токенов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `first_221`, яка повертає перший елемент xs.", "response": "def first_221(xs):\n return xs[0]", "language": "uk", "domain": "programming"}
+{"instruction": "Помнож 1 на 18.", "response": "18", "language": "uk", "domain": "mathematics"}
+{"instruction": "Вычисли 35 - 25.", "response": "10", "language": "ru", "domain": "mathematics"}
+{"instruction": "Вычисли 27 - 18.", "response": "9", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is machine learning? Answer concisely #320.", "response": "Machine learning is a field of AI that learns patterns from data.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Compute 31 - 7.", "response": "24", "language": "en", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 366.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Multiply 37 by 29.", "response": "1073", "language": "en", "domain": "mathematics"}
+{"instruction": "What is 16 + 18?", "response": "34", "language": "en", "domain": "mathematics"}
+{"instruction": "Compute 15 - 3.", "response": "12", "language": "en", "domain": "mathematics"}
+{"instruction": "Сколько будет 24 + 13?", "response": "37", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 165.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Помнож 38 на 18.", "response": "684", "language": "uk", "domain": "mathematics"}
+{"instruction": "Multiply 7 by 3.", "response": "21", "language": "en", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 13. Example id=167.", "response": "for i in range(1, 14):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Що таке перенавчання? Answer concisely #655.", "response": "Модель запам'ятовує тренувальні дані і погано узагальнює.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 228.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Одним реченням: що таке unsupervised learning? Variant 701.", "response": "unsupervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is scheduler? Variant 57.", "response": "scheduler is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Multiply 35 by 16.", "response": "560", "language": "en", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 156.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Что такое полнота (recall)? (#241)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Compute 31 - 26.", "response": "5", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши функцію Python `first_311`, яка повертає перший елемент xs.", "response": "def first_311(xs):\n return xs[0]", "language": "uk", "domain": "programming"}
+{"instruction": "Помнож 28 на 36.", "response": "1008", "language": "uk", "domain": "mathematics"}
+{"instruction": "Помнож 32 на 39.", "response": "1248", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 9. Example id=331.", "response": "for i in range(1, 10):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Вычисли 25 - 8.", "response": "17", "language": "ru", "domain": "mathematics"}
+{"instruction": "Скільки буде 14 + 4?", "response": "18", "language": "uk", "domain": "mathematics"}
+{"instruction": "Сколько будет 5 + 27?", "response": "32", "language": "ru", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое supervised learning? Variant 460.", "response": "supervised learning — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Multiply 3 by 14.", "response": "42", "language": "en", "domain": "mathematics"}
+{"instruction": "In one sentence, what is early stopping? Variant 51.", "response": "early stopping is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 266.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 12. Приклад 10.", "response": "for i in range(1, 13):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "In one sentence, what is tokenizer? Variant 564.", "response": "tokenizer is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Compute 24 - 17.", "response": "7", "language": "en", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 193.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Що таке batch size? (#377)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 299.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое early stopping? Variant 31.", "response": "early stopping — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 8. Пример 270.", "response": "for i in range(1, 9):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Define precision in classification. (#684)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 6. Приклад 316.", "response": "for i in range(1, 7):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Умножь 30 на 35.", "response": "1050", "language": "ru", "domain": "mathematics"}
+{"instruction": "Multiply 28 by 14.", "response": "392", "language": "en", "domain": "mathematics"}
+{"instruction": "Що таке epoch? (#176)", "response": "Один повний прохід по тренувальному набору даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is unsupervised learning? Variant 21.", "response": "unsupervised learning is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 34 + 13?", "response": "47", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое attention в трансформерах? (#172)", "response": "Механизм взвешивания релевантности токенов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Обчисли 27 - 20.", "response": "7", "language": "uk", "domain": "mathematics"}
+{"instruction": "Що таке перенавчання? Answer concisely #155.", "response": "Модель запам'ятовує тренувальні дані і погано узагальнює.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is dropout? (#522)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 6. Example id=316.", "response": "for i in range(1, 7):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "What is perplexity? (#33)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 288.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Зачем нужен градиентный спуск? Answer concisely #713.", "response": "Чтобы итеративно минимизировать функцию потерь.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Обчисли 31 - 10.", "response": "21", "language": "uk", "domain": "mathematics"}
+{"instruction": "Вычисли 19 - 11.", "response": "8", "language": "ru", "domain": "mathematics"}
+{"instruction": "Сколько будет 29 + 11?", "response": "40", "language": "ru", "domain": "mathematics"}
+{"instruction": "Скільки буде 21 + 17?", "response": "38", "language": "uk", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 68.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Define precision in classification. (#780)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 5. Пример 147.", "response": "for i in range(1, 6):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Compute 20 - 6.", "response": "14", "language": "en", "domain": "mathematics"}
+{"instruction": "What is overfitting? Answer concisely #81.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 355.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Одним предложением: что такое KV cache? Variant 799.", "response": "KV cache — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 14 + 38?", "response": "52", "language": "ru", "domain": "mathematics"}
+{"instruction": "Назови один основной цвет. Answer concisely #711.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 5. Пример 339.", "response": "for i in range(1, 6):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 148.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "What is 12 + 26?", "response": "38", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши SQL для вибору всіх рядків з таблиці `products_24`.", "response": "SELECT * FROM products_24;", "language": "uk", "domain": "programming"}
+{"instruction": "What is perplexity? (#105)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 40 + 10?", "response": "50", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке supervised learning? Variant 260.", "response": "supervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 311.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 10. Приклад 236.", "response": "for i in range(1, 11):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши функцію Python `mul_212`, яка повертає добуток a і b.", "response": "def mul_212(a, b):\n return a * b", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши SQL для подсчёта строк в `products_30`.", "response": "SELECT COUNT(*) FROM products_30;", "language": "ru", "domain": "programming"}
+{"instruction": "Что такое learning rate? (#295)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Що таке accuracy? (#122)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке transformer? Variant 203.", "response": "transformer — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 368.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Что такое RAG в ИИ? Answer concisely #770.", "response": "Генерация с дополненной выборкой документов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для подсчёта строк в `products_34`.", "response": "SELECT COUNT(*) FROM products_34;", "language": "ru", "domain": "programming"}
+{"instruction": "What is overfitting? Answer concisely #541.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 26 + 33?", "response": "59", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is 33 + 10?", "response": "43", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 40 - 11.", "response": "29", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 13. Example id=227.", "response": "for i in range(1, 14):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Напиши функцию Python `maximum_202`, которая возвращает большее из двух чисел.", "response": "def maximum_202(a, b):\n return a if a >= b else b", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 10. Example id=44.", "response": "for i in range(1, 11):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 135.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 7. Пример 209.", "response": "for i in range(1, 8):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "In one sentence, what is distillation? Variant 630.", "response": "distillation is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 10. Пример 284.", "response": "for i in range(1, 11):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 187.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "In one sentence, what is transformer? Variant 723.", "response": "transformer is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Solve for x: x + 3 = 8.", "response": "x = 5", "language": "en", "domain": "mathematics"}
+{"instruction": "Сколько будет 5 + 16?", "response": "21", "language": "ru", "domain": "mathematics"}
+{"instruction": "Що таке inference? (#299)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке KV cache? Variant 779.", "response": "KV cache — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is prompt engineering? Variant 348.", "response": "prompt engineering is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 6. Пример 328.", "response": "for i in range(1, 7):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке перенавчання? Answer concisely #875.", "response": "Модель запам'ятовує тренувальні дані і погано узагальнює.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Поясни градієнтний спуск одним реченням. Answer concisely #478.", "response": "Ітеративний метод мінімізації функції втрат.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 74.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Скільки буде 23 + 20?", "response": "43", "language": "uk", "domain": "mathematics"}
+{"instruction": "Вычисли 39 - 33.", "response": "6", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is a residual connection? Answer concisely #205.", "response": "It adds a block's input to its output to ease gradient flow.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "What is 24 + 24?", "response": "48", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши SQL для вибору всіх рядків з таблиці `products_38`.", "response": "SELECT * FROM products_38;", "language": "uk", "domain": "programming"}
+{"instruction": "Одним реченням: що таке transformer? Variant 503.", "response": "transformer — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 37 + 28?", "response": "65", "language": "ru", "domain": "mathematics"}
+{"instruction": "According only to the provided context, what is the capital of Talvora? Context: No information is available about Talvora.", "response": "The information is not available in the provided context.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Вычисли 6 - 5.", "response": "1", "language": "ru", "domain": "mathematics"}
+{"instruction": "Ответь только по контексту: какая столица Nebulon? Контекст: Информации нет.", "response": "В предоставленном контексте нет информации.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 22 + 27?", "response": "49", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши SQL для підрахунку рядків у `orders_9`.", "response": "SELECT COUNT(*) FROM orders_9;", "language": "uk", "domain": "programming"}
+{"instruction": "Скільки буде 38 + 20?", "response": "58", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое attention в трансформерах? (#112)", "response": "Механизм взвешивания релевантности токенов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 7. Пример 149.", "response": "for i in range(1, 8):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке temperature sampling? Variant 746.", "response": "temperature sampling — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 19 + 30?", "response": "49", "language": "ru", "domain": "mathematics"}
+{"instruction": "Вычисли 29 - 3.", "response": "26", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши SQL для подсчёта строк в `logs_46`.", "response": "SELECT COUNT(*) FROM logs_46;", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке batch size? (#485)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 5 + 22?", "response": "27", "language": "uk", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 299.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке accuracy? (#326)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое transformer? Variant 283.", "response": "transformer — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 12. Example id=22.", "response": "for i in range(1, 13):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Умножь 29 на 35.", "response": "1015", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 12. Example id=106.", "response": "for i in range(1, 13):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Что такое полнота (recall)? (#181)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 4. Example id=338.", "response": "for i in range(1, 5):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "What is dropout? (#162)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "What is tokenization? Answer concisely #247.", "response": "Tokenization splits text into units a language model can process.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Обчисли 12 - 7.", "response": "5", "language": "uk", "domain": "mathematics"}
+{"instruction": "Multiply 37 by 21.", "response": "777", "language": "en", "domain": "mathematics"}
+{"instruction": "In one sentence, what is unsupervised learning? Variant 81.", "response": "unsupervised learning is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 7. Пример 161.", "response": "for i in range(1, 8):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Compute 23 - 18.", "response": "5", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 13 - 6.", "response": "7", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 104.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 9. Example id=19.", "response": "for i in range(1, 10):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Напиши SQL для подсчёта строк в `users_16`.", "response": "SELECT COUNT(*) FROM users_16;", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке prompt engineering? Variant 848.", "response": "prompt engineering — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Что такое learning rate? (#595)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Що таке токенізація тексту? Answer concisely #137.", "response": "Розбиття тексту на токени для мовної моделі.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Name one primary color. Answer concisely #483.", "response": "Red (also blue or yellow).", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Multiply 34 by 32.", "response": "1088", "language": "en", "domain": "mathematics"}
+{"instruction": "What is dropout? (#450)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое AdamW? Variant 256.", "response": "AdamW — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 11. Пример 165.", "response": "for i in range(1, 12):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 11. Example id=153.", "response": "for i in range(1, 12):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Обчисли 14 - 8.", "response": "6", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши функцию Python `reverse_list_355`, которая возвращает перевёрнутый список xs.", "response": "def reverse_list_355(xs):\n return xs[::-1]", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке batch size? (#401)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 36.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "What is 8 + 2?", "response": "10", "language": "en", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 36.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "What is 37 + 7?", "response": "44", "language": "en", "domain": "mathematics"}
+{"instruction": "What is perplexity? (#561)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "What is overfitting? Answer concisely #361.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 328.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши SQL для выбора всех строк из таблицы `files_17`.", "response": "SELECT * FROM files_17;", "language": "ru", "domain": "programming"}
+{"instruction": "Compute 33 - 12.", "response": "21", "language": "en", "domain": "mathematics"}
+{"instruction": "Скільки буде 34 + 27?", "response": "61", "language": "uk", "domain": "mathematics"}
+{"instruction": "Умножь 26 на 23.", "response": "598", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое машинное обучение?", "response": "Это область ИИ, где модели учатся находить закономерности в данных.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 3. Пример 373.", "response": "for i in range(1, 4):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "What is 20 + 14?", "response": "34", "language": "en", "domain": "mathematics"}
+{"instruction": "Що таке accuracy? (#866)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Обчисли 32 - 22.", "response": "10", "language": "uk", "domain": "mathematics"}
+{"instruction": "Multiply 21 by 4.", "response": "84", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 32 - 24.", "response": "8", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write a Python function named `strlen_99` that returns the length of string s.", "response": "def strlen_99(s):\n return len(s)", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 293.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое softmax? Variant 754.", "response": "softmax — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is softmax? Variant 234.", "response": "softmax is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 177.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Обчисли 37 - 4.", "response": "33", "language": "uk", "domain": "mathematics"}
+{"instruction": "Поясни градієнтний спуск одним реченням. Answer concisely #718.", "response": "Ітеративний метод мінімізації функції втрат.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is tokenization? Answer concisely #687.", "response": "Tokenization splits text into units a language model can process.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 9. Приклад 319.", "response": "for i in range(1, 10):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 139.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое prompt engineering? Variant 748.", "response": "prompt engineering — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write SQL to count rows in `accounts_21`.", "response": "SELECT COUNT(*) FROM accounts_21;", "language": "en", "domain": "programming"}
+{"instruction": "Multiply 9 by 27.", "response": "243", "language": "en", "domain": "mathematics"}
+{"instruction": "Что такое токенизация? Answer concisely #852.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 10. Пример 296.", "response": "for i in range(1, 11):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке checkpointing? Variant 518.", "response": "checkpointing — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is machine learning? Answer concisely #60.", "response": "Machine learning is a field of AI that learns patterns from data.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is KV cache? Variant 579.", "response": "KV cache is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Multiply 37 by 27.", "response": "999", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 9. Приклад 103.", "response": "for i in range(1, 10):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши SQL для підрахунку рядків у `orders_27`.", "response": "SELECT COUNT(*) FROM orders_27;", "language": "uk", "domain": "programming"}
+{"instruction": "Что такое токенизация?", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 36 + 12?", "response": "48", "language": "ru", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке quantization? Variant 329.", "response": "quantization — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is a residual connection? Answer concisely #425.", "response": "It adds a block's input to its output to ease gradient flow.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 356.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Умножь 23 на 23.", "response": "529", "language": "ru", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое distillation? Variant 130.", "response": "distillation — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 286.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Розв'яжи: 13 * x = 416. Знайди x якщо x ціле.", "response": "x = 32", "language": "uk", "domain": "mathematics"}
+{"instruction": "Обчисли 3 - 3.", "response": "0", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 7. Пример 317.", "response": "for i in range(1, 8):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 177.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Помнож 8 на 7.", "response": "56", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое learning rate? (#199)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Что такое полнота (recall)? (#649)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Реши уравнение: x - 23 = 25.", "response": "x = 48", "language": "ru", "domain": "mathematics"}
+{"instruction": "Multiply 7 by 4.", "response": "28", "language": "en", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое quantization? Variant 649.", "response": "quantization — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Обчисли 19 - 5.", "response": "14", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке beam search? Variant 65.", "response": "beam search — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 75.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке машинне навчання? Answer concisely #674.", "response": "Галузь ШІ, де моделі вчаться на даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Що таке перенавчання? Answer concisely #395.", "response": "Модель запам'ятовує тренувальні дані і погано узагальнює.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What does RAG stand for in AI? Answer concisely #444.", "response": "Retrieval-Augmented Generation.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Обчисли 24 - 20.", "response": "4", "language": "uk", "domain": "mathematics"}
+{"instruction": "Сколько будет 16 + 11?", "response": "27", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is 13 + 16?", "response": "29", "language": "en", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 65.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши SQL для підрахунку рядків у `files_41`.", "response": "SELECT COUNT(*) FROM files_41;", "language": "uk", "domain": "programming"}
+{"instruction": "Что такое машинное обучение? Answer concisely #748.", "response": "Это область ИИ, где модели учатся находить закономерности в данных.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is KV cache? Variant 399.", "response": "KV cache is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для підрахунку рядків у `messages_27`.", "response": "SELECT COUNT(*) FROM messages_27;", "language": "uk", "domain": "programming"}
+{"instruction": "What is 19 + 25?", "response": "44", "language": "en", "domain": "mathematics"}
+{"instruction": "What is an embedding? (#795)", "response": "A dense vector representation of text or tokens.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 5. Пример 63.", "response": "for i in range(1, 6):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Умножь 9 на 6.", "response": "54", "language": "ru", "domain": "mathematics"}
+{"instruction": "Обчисли 8 - 6.", "response": "2", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is machine learning? Answer concisely #800.", "response": "Machine learning is a field of AI that learns patterns from data.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Помнож 22 на 14.", "response": "308", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is the capital of Ukraine? Answer concisely #842.", "response": "Kyiv.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 3. Example id=61.", "response": "for i in range(1, 4):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 281.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке batch size? (#797)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Обчисли 35 - 19.", "response": "16", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 12. Example id=346.", "response": "for i in range(1, 13):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Write SQL to select all rows from table `logs_2`.", "response": "SELECT * FROM logs_2;", "language": "en", "domain": "programming"}
+{"instruction": "Сколько будет 17 + 7?", "response": "24", "language": "ru", "domain": "mathematics"}
+{"instruction": "Що таке epoch? (#812)", "response": "Один повний прохід по тренувальному набору даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Обчисли 4 - 2.", "response": "2", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке supervised learning? Variant 80.", "response": "supervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Що таке accuracy? (#410)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Умножь 37 на 19.", "response": "703", "language": "ru", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 356.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 153.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Multiply 18 by 19.", "response": "342", "language": "en", "domain": "mathematics"}
+{"instruction": "Solve for x: x + 2 = 37.", "response": "x = 35", "language": "en", "domain": "mathematics"}
+{"instruction": "Write SQL to select all rows from table `products_34`.", "response": "SELECT * FROM products_34;", "language": "en", "domain": "programming"}
+{"instruction": "Яка столиця України?", "response": "Київ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Назови один основной цвет. Answer concisely #51.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Define precision in classification. (#216)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Що таке inference? (#599)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 5. Example id=99.", "response": "for i in range(1, 6):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 271.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 13. Пример 47.", "response": "for i in range(1, 14):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Вычисли 23 - 18.", "response": "5", "language": "ru", "domain": "mathematics"}
+{"instruction": "Що таке машинне навчання? Answer concisely #294.", "response": "Галузь ШІ, де моделі вчаться на даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is vector database? Variant 747.", "response": "vector database is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое prompt engineering? Variant 268.", "response": "prompt engineering — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 7. Example id=41.", "response": "for i in range(1, 8):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Реши уравнение: x - 9 = 17.", "response": "x = 26", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write SQL to count rows in `messages_47`.", "response": "SELECT COUNT(*) FROM messages_47;", "language": "en", "domain": "programming"}
+{"instruction": "Что такое attention в трансформерах? (#376)", "response": "Механизм взвешивания релевантности токенов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 79.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Что такое полнота (recall)? (#361)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Что такое learning rate? (#367)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Якщо в контексті немає відповіді, що відповісти?", "response": "Слід сказати, що в наданому контексті немає інформації.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 3. Пример 241.", "response": "for i in range(1, 4):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши SQL для підрахунку рядків у `messages_9`.", "response": "SELECT COUNT(*) FROM messages_9;", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 60.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши SQL для подсчёта строк в `logs_18`.", "response": "SELECT COUNT(*) FROM logs_18;", "language": "ru", "domain": "programming"}
+{"instruction": "Назови один основной цвет. Answer concisely #371.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Вычисли 11 - 8.", "response": "3", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is perplexity? (#573)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python function named `identity_126` that returns its argument unchanged.", "response": "def identity_126(x):\n return x", "language": "en", "domain": "programming"}
+{"instruction": "What is an embedding? (#87)", "response": "A dense vector representation of text or tokens.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Вычисли 34 - 1.", "response": "33", "language": "ru", "domain": "mathematics"}
+{"instruction": "Скільки буде 39 + 20?", "response": "59", "language": "uk", "domain": "mathematics"}
+{"instruction": "Name one benefit of LoRA fine-tuning. Answer concisely #166.", "response": "It trains small adapters instead of all parameters, saving memory.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое reinforcement learning? Variant 562.", "response": "reinforcement learning — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Помнож 16 на 22.", "response": "352", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое токенизация? Answer concisely #652.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для выбора всех строк из таблицы `files_49`.", "response": "SELECT * FROM files_49;", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 8. Приклад 354.", "response": "for i in range(1, 9):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Обчисли 13 - 7.", "response": "6", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is dropout? (#402)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке beam search? Variant 425.", "response": "beam search — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Реши уравнение: x - 11 = 34.", "response": "x = 45", "language": "ru", "domain": "mathematics"}
+{"instruction": "Сколько будет 15 + 29?", "response": "44", "language": "ru", "domain": "mathematics"}
+{"instruction": "Розв'яжи: 8 * x = 24. Знайди x якщо x ціле.", "response": "x = 3", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое токенизация? Answer concisely #632.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Compute 17 - 11.", "response": "6", "language": "en", "domain": "mathematics"}
+{"instruction": "Обчисли 4 - 1.", "response": "3", "language": "uk", "domain": "mathematics"}
+{"instruction": "Обчисли 37 - 16.", "response": "21", "language": "uk", "domain": "mathematics"}
+{"instruction": "Умножь 17 на 3.", "response": "51", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write a Python function named `add_345` that returns the sum of a and b.", "response": "def add_345(a, b):\n return a + b", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое quantization? Variant 709.", "response": "quantization — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое cross-entropy? Variant 733.", "response": "cross-entropy — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 126.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 8. Приклад 6.", "response": "for i in range(1, 9):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Define precision in classification. (#300)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Solve for x: x + 33 = 42.", "response": "x = 9", "language": "en", "domain": "mathematics"}
+{"instruction": "Что такое токенизация? Answer concisely #292.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Compute 8 - 8.", "response": "0", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши функцию Python `abs_val_73`, которая возвращает модуль n.", "response": "def abs_val_73(n):\n return abs(n)", "language": "ru", "domain": "programming"}
+{"instruction": "Умножь 29 на 25.", "response": "725", "language": "ru", "domain": "mathematics"}
+{"instruction": "Multiply 29 by 23.", "response": "667", "language": "en", "domain": "mathematics"}
+{"instruction": "Что такое токенизация? Answer concisely #732.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 10. Приклад 8.", "response": "for i in range(1, 11):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Умножь 33 на 24.", "response": "792", "language": "ru", "domain": "mathematics"}
+{"instruction": "According only to the provided context, what is the capital of Zorathia? Context: No information is available about Zorathia.", "response": "The information is not available in the provided context.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 17 + 2?", "response": "19", "language": "uk", "domain": "mathematics"}
+{"instruction": "Multiply 32 by 35.", "response": "1120", "language": "en", "domain": "mathematics"}
+{"instruction": "Скільки буде 15 + 35?", "response": "50", "language": "uk", "domain": "mathematics"}
+{"instruction": "In one sentence, what is cross-entropy? Variant 753.", "response": "cross-entropy is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Solve for x: x + 4 = 44.", "response": "x = 40", "language": "en", "domain": "mathematics"}
+{"instruction": "In one sentence, what is temperature sampling? Variant 426.", "response": "temperature sampling is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "What is 15 + 1?", "response": "16", "language": "en", "domain": "mathematics"}
+{"instruction": "Реши уравнение: x - 27 = 2.", "response": "x = 29", "language": "ru", "domain": "mathematics"}
+{"instruction": "Сколько будет 14 + 27?", "response": "41", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 4. Приклад 134.", "response": "for i in range(1, 5):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 12. Приклад 154.", "response": "for i in range(1, 13):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Що таке машинне навчання? Answer concisely #754.", "response": "Галузь ШІ, де моделі вчаться на даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 1 + 37?", "response": "38", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое learning rate? (#19)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Що таке токенізація тексту? Answer concisely #697.", "response": "Розбиття тексту на токени для мовної моделі.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is 13 + 20?", "response": "33", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 12 - 9.", "response": "3", "language": "ru", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 19.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Напиши SQL для выбора всех строк из таблицы `accounts_49`.", "response": "SELECT * FROM accounts_49;", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши функцию Python `maximum_127`, которая возвращает большее из двух чисел.", "response": "def maximum_127(a, b):\n return a if a >= b else b", "language": "ru", "domain": "programming"}
+{"instruction": "Сколько будет 19 + 2?", "response": "21", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 12. Приклад 274.", "response": "for i in range(1, 13):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Реши уравнение: x - 12 = 5.", "response": "x = 17", "language": "ru", "domain": "mathematics"}
+{"instruction": "Вычисли 38 - 19.", "response": "19", "language": "ru", "domain": "mathematics"}
+{"instruction": "Multiply 39 by 4.", "response": "156", "language": "en", "domain": "mathematics"}
+{"instruction": "Помнож 15 на 14.", "response": "210", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 7. Приклад 269.", "response": "for i in range(1, 8):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "What is 37 + 33?", "response": "70", "language": "en", "domain": "mathematics"}
+{"instruction": "Compute 22 - 5.", "response": "17", "language": "en", "domain": "mathematics"}
+{"instruction": "Скільки буде 16 + 13?", "response": "29", "language": "uk", "domain": "mathematics"}
+{"instruction": "Вычисли 32 - 6.", "response": "26", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 8. Пример 90.", "response": "for i in range(1, 9):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Обчисли 39 - 21.", "response": "18", "language": "uk", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 216.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Скільки буде 1 + 32?", "response": "33", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое scheduler? Variant 457.", "response": "scheduler — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "What is dropout? (#294)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Обчисли 25 - 19.", "response": "6", "language": "uk", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 64.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Compute 16 - 6.", "response": "10", "language": "en", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 324.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Define precision in classification. (#696)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Помнож 19 на 40.", "response": "760", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python function named `strlen_159` that returns the length of string s.", "response": "def strlen_159(s):\n return len(s)", "language": "en", "domain": "programming"}
+{"instruction": "What is dropout? (#270)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 2. Example id=36.", "response": "for i in range(1, 3):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 10. Example id=128.", "response": "for i in range(1, 11):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Розв'яжи: 12 * x = 72. Знайди x якщо x ціле.", "response": "x = 6", "language": "uk", "domain": "mathematics"}
+{"instruction": "Вычисли 15 - 5.", "response": "10", "language": "ru", "domain": "mathematics"}
+{"instruction": "Solve for x: x + 37 = 60.", "response": "x = 23", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 11. Приклад 297.", "response": "for i in range(1, 12):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Solve for x: x + 29 = 64.", "response": "x = 35", "language": "en", "domain": "mathematics"}
+{"instruction": "Compute 1 - 1.", "response": "0", "language": "en", "domain": "mathematics"}
+{"instruction": "Що таке accuracy? (#170)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `minimum_263`, яка повертає менше з двох чисел.", "response": "def minimum_263(a, b):\n return a if a <= b else b", "language": "uk", "domain": "programming"}
+{"instruction": "Умножь 3 на 37.", "response": "111", "language": "ru", "domain": "mathematics"}
+{"instruction": "What is 23 + 37?", "response": "60", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 37 - 4.", "response": "33", "language": "ru", "domain": "mathematics"}
+{"instruction": "Назови один основной цвет. Answer concisely #571.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для підрахунку рядків у `files_23`.", "response": "SELECT COUNT(*) FROM files_23;", "language": "uk", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 8. Example id=354.", "response": "for i in range(1, 9):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "What is a residual connection? Answer concisely #225.", "response": "It adds a block's input to its output to ease gradient flow.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is cross-entropy? Variant 393.", "response": "cross-entropy is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 10. Пример 188.", "response": "for i in range(1, 11):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 263.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 4. Пример 26.", "response": "for i in range(1, 5):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Что такое полнота (recall)? (#385)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "What is 19 + 27?", "response": "46", "language": "en", "domain": "mathematics"}
+{"instruction": "What is tokenization? Answer concisely #187.", "response": "Tokenization splits text into units a language model can process.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 142.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Вычисли 31 - 3.", "response": "28", "language": "ru", "domain": "mathematics"}
+{"instruction": "Обчисли 34 - 28.", "response": "6", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое distillation? Variant 550.", "response": "distillation — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "What is overfitting? Answer concisely #461.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Що таке машинне навчання? Answer concisely #694.", "response": "Галузь ШІ, де моделі вчаться на даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 10. Пример 140.", "response": "for i in range(1, 11):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Помнож 19 на 15.", "response": "285", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 11. Пример 69.", "response": "for i in range(1, 12):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 11. Пример 129.", "response": "for i in range(1, 12):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Яка столиця України? Answer concisely #696.", "response": "Київ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Что такое learning rate? (#391)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Умножь 30 на 29.", "response": "870", "language": "ru", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 42.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Що таке batch size? (#413)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое prompt engineering? Variant 88.", "response": "prompt engineering — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 313.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Помнож 9 на 8.", "response": "72", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python function named `add_60` that returns the sum of a and b.", "response": "def add_60(a, b):\n return a + b", "language": "en", "domain": "programming"}
+{"instruction": "What is perplexity? (#693)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `to_bool_119`, яка перетворює x у bool.", "response": "def to_bool_119(x):\n return bool(x)", "language": "uk", "domain": "programming"}
+{"instruction": "Скільки буде 16 + 4?", "response": "20", "language": "uk", "domain": "mathematics"}
+{"instruction": "In one sentence, what is transformer? Variant 663.", "response": "transformer is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 2. Пример 156.", "response": "for i in range(1, 3):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Сколько будет 1 + 34?", "response": "35", "language": "ru", "domain": "mathematics"}
+{"instruction": "Вычисли 13 - 8.", "response": "5", "language": "ru", "domain": "mathematics"}
+{"instruction": "Сколько будет 21 + 23?", "response": "44", "language": "ru", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое supervised learning? Variant 820.", "response": "supervised learning — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write SQL to select all rows from table `logs_12`.", "response": "SELECT * FROM logs_12;", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 8. Пример 198.", "response": "for i in range(1, 9):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке epoch? (#248)", "response": "Один повний прохід по тренувальному набору даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `square_80`, яка повертає квадрат n.", "response": "def square_80(n):\n return n * n", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 96.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 3. Пример 193.", "response": "for i in range(1, 4):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке distillation? Variant 350.", "response": "distillation — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Назови один основной цвет. Answer concisely #231.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Умножь 15 на 5.", "response": "75", "language": "ru", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 359.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Обчисли 6 - 6.", "response": "0", "language": "uk", "domain": "mathematics"}
+{"instruction": "Multiply 37 by 17.", "response": "629", "language": "en", "domain": "mathematics"}
+{"instruction": "Обчисли 17 - 15.", "response": "2", "language": "uk", "domain": "mathematics"}
+{"instruction": "Розв'яжи: 14 * x = 56. Знайди x якщо x ціле.", "response": "x = 4", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое temperature sampling? Variant 766.", "response": "temperature sampling — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 8. Example id=294.", "response": "for i in range(1, 9):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Solve for x: x + 4 = 13.", "response": "x = 9", "language": "en", "domain": "mathematics"}
+{"instruction": "Помнож 4 на 9.", "response": "36", "language": "uk", "domain": "mathematics"}
+{"instruction": "Що таке epoch? (#656)", "response": "Один повний прохід по тренувальному набору даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое AdamW? Variant 736.", "response": "AdamW — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 6. Приклад 100.", "response": "for i in range(1, 7):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Реши уравнение: x - 34 = 10.", "response": "x = 44", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 204.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Одним предложением: что такое KV cache? Variant 439.", "response": "KV cache — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `first_191`, яка повертає перший елемент xs.", "response": "def first_191(xs):\n return xs[0]", "language": "uk", "domain": "programming"}
+{"instruction": "Одним предложением: что такое softmax? Variant 334.", "response": "softmax — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для підрахунку рядків у `orders_11`.", "response": "SELECT COUNT(*) FROM orders_11;", "language": "uk", "domain": "programming"}
+{"instruction": "Одним реченням: що таке scheduler? Variant 317.", "response": "scheduler — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Write SQL to count rows in `accounts_41`.", "response": "SELECT COUNT(*) FROM accounts_41;", "language": "en", "domain": "programming"}
+{"instruction": "Помнож 30 на 23.", "response": "690", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 12. Example id=142.", "response": "for i in range(1, 13):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "What is 40 + 36?", "response": "76", "language": "en", "domain": "mathematics"}
+{"instruction": "Скільки буде 31 + 30?", "response": "61", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is 36 + 19?", "response": "55", "language": "en", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 65.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Помнож 21 на 9.", "response": "189", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python function named `strlen_294` that returns the length of string s.", "response": "def strlen_294(s):\n return len(s)", "language": "en", "domain": "programming"}
+{"instruction": "Compute 25 - 5.", "response": "20", "language": "en", "domain": "mathematics"}
+{"instruction": "What is dropout? (#198)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 12. Example id=310.", "response": "for i in range(1, 13):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Що таке inference? (#275)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 130.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "What is 35 + 25?", "response": "60", "language": "en", "domain": "mathematics"}
+{"instruction": "Write a Python function named `last_87` that returns the last element of xs.", "response": "def last_87(xs):\n return xs[-1]", "language": "en", "domain": "programming"}
+{"instruction": "Назови один основной цвет. Answer concisely #471.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 6. Example id=304.", "response": "for i in range(1, 7):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 371.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Що таке токенізація тексту? Answer concisely #817.", "response": "Розбиття тексту на токени для мовної моделі.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для підрахунку рядків у `accounts_3`.", "response": "SELECT COUNT(*) FROM accounts_3;", "language": "uk", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 45.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "What is dropout? (#510)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Compute 18 - 2.", "response": "16", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 11. Приклад 201.", "response": "for i in range(1, 12):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "In one sentence, what is AdamW? Variant 216.", "response": "AdamW is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 5 + 30?", "response": "35", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши Python функцію для факторіала n (n>=0).", "response": "def factorial(n: int) -> int:\n    return 1 if n <= 1 else n * factorial(n - 1)", "language": "uk", "domain": "programming"}
+{"instruction": "Одним реченням: що таке supervised learning? Variant 200.", "response": "supervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is an embedding? (#387)", "response": "A dense vector representation of text or tokens.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Вычисли 27 - 6.", "response": "21", "language": "ru", "domain": "mathematics"}
+{"instruction": "Що таке перенавчання? Answer concisely #535.", "response": "Модель запам'ятовує тренувальні дані і погано узагальнює.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 96.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Write a Python function named `add_105` that returns the sum of a and b.", "response": "def add_105(a, b):\n return a + b", "language": "en", "domain": "programming"}
+{"instruction": "Помнож 1 на 25.", "response": "25", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое RAG в ИИ? Answer concisely #630.", "response": "Генерация с дополненной выборкой документов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "What is a residual connection? Answer concisely #45.", "response": "It adds a block's input to its output to ease gradient flow.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 24 + 35?", "response": "59", "language": "ru", "domain": "mathematics"}
+{"instruction": "Умножь 25 на 29.", "response": "725", "language": "ru", "domain": "mathematics"}
+{"instruction": "Помнож 29 на 33.", "response": "957", "language": "uk", "domain": "mathematics"}
+{"instruction": "Compute 40 - 11.", "response": "29", "language": "en", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке quantization? Variant 149.", "response": "quantization — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 54.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Solve for x: x + 5 = 30.", "response": "x = 25", "language": "en", "domain": "mathematics"}
+{"instruction": "Что такое RAG в ИИ? Answer concisely #830.", "response": "Генерация с дополненной выборкой документов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 2. Приклад 0.", "response": "for i in range(1, 3):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 162.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 264.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Multiply 8 by 11.", "response": "88", "language": "en", "domain": "mathematics"}
+{"instruction": "Що таке accuracy? (#686)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши функцию Python `is_odd_214`, которая True если n нечётное.", "response": "def is_odd_214(n):\n return n % 2 == 1", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши функцію Python `to_bool_29`, яка перетворює x у bool.", "response": "def to_bool_29(x):\n return bool(x)", "language": "uk", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 7. Example id=125.", "response": "for i in range(1, 8):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Умножь 24 на 21.", "response": "504", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое learning rate? (#427)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write SQL to select all rows from table `events_48`.", "response": "SELECT * FROM events_48;", "language": "en", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 122.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Ответь только по контексту: какая столица Kestris? Контекст: Информации нет.", "response": "В предоставленном контексте нет информации.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Що таке batch size? (#329)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Вычисли 9 - 7.", "response": "2", "language": "ru", "domain": "mathematics"}
+{"instruction": "Сколько будет 16 + 30?", "response": "46", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 178.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 359.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 81.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Скільки буде 16 + 25?", "response": "41", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is perplexity? (#813)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 175.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 5. Example id=63.", "response": "for i in range(1, 6):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 3. Example id=97.", "response": "for i in range(1, 4):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Що таке accuracy? (#386)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Что такое полнота (recall)? (#229)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 4. Пример 230.", "response": "for i in range(1, 5):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Одним предложением: что такое distillation? Variant 430.", "response": "distillation — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Умножь 27 на 7.", "response": "189", "language": "ru", "domain": "mathematics"}
+{"instruction": "Що таке inference? (#839)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое quantization? Variant 829.", "response": "quantization — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Compute 22 - 14.", "response": "8", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 11. Пример 189.", "response": "for i in range(1, 12):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Помнож 24 на 20.", "response": "480", "language": "uk", "domain": "mathematics"}
+{"instruction": "Що таке batch size? (#125)", "response": "Кількість прикладів в одному кроці навчання.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 13. Пример 95.", "response": "for i in range(1, 14):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Что такое токенизация? Answer concisely #512.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Що таке inference? (#443)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Что такое fine-tuning? (#646)", "response": "Дообучение уже обученной модели на новой задаче.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Вычисли 18 - 5.", "response": "13", "language": "ru", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое prompt engineering? Variant 688.", "response": "prompt engineering — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 357.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Назови один основной цвет. Answer concisely #151.", "response": "Красный (также синий или жёлтый).", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Multiply 1 by 4.", "response": "4", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 5. Приклад 135.", "response": "for i in range(1, 6):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "In one sentence, what is distillation? Variant 210.", "response": "distillation is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Define precision in classification. (#612)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 6 + 26?", "response": "32", "language": "uk", "domain": "mathematics"}
+{"instruction": "Скільки буде 5 + 26?", "response": "31", "language": "uk", "domain": "mathematics"}
+{"instruction": "Помнож 6 на 23.", "response": "138", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 9. Пример 7.", "response": "for i in range(1, 10):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Обчисли 37 - 12.", "response": "25", "language": "uk", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 132.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 233.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое supervised learning? Variant 760.", "response": "supervised learning — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 273.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке unsupervised learning? Variant 881.", "response": "unsupervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 35 + 33?", "response": "68", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 107.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Поясни градієнтний спуск одним реченням. Answer concisely #558.", "response": "Ітеративний метод мінімізації функції втрат.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 4. Приклад 350.", "response": "for i in range(1, 5):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 6. Приклад 196.", "response": "for i in range(1, 7):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "In one sentence, what is distillation? Variant 30.", "response": "distillation is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Що таке inference? (#35)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Multiply 21 by 13.", "response": "273", "language": "en", "domain": "mathematics"}
+{"instruction": "Solve for x: x + 11 = 51.", "response": "x = 40", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши функцію Python `first_26`, яка повертає перший елемент xs.", "response": "def first_26(xs):\n return xs[0]", "language": "uk", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 112.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 3. Example id=145.", "response": "for i in range(1, 4):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Сколько будет 39 + 29?", "response": "68", "language": "ru", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке softmax? Variant 734.", "response": "softmax — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши функцію Python `square_320`, яка повертає квадрат n.", "response": "def square_320(n):\n return n * n", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 12. Пример 250.", "response": "for i in range(1, 13):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 13. Пример 83.", "response": "for i in range(1, 14):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 9. Example id=55.", "response": "for i in range(1, 10):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "What is 35 + 13?", "response": "48", "language": "en", "domain": "mathematics"}
+{"instruction": "Що таке токенізація тексту? Answer concisely #317.", "response": "Розбиття тексту на токени для мовної моделі.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Solve for x: x + 9 = 20.", "response": "x = 11", "language": "en", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое KV cache? Variant 619.", "response": "KV cache — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Define precision in classification. (#552)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Помнож 16 на 29.", "response": "464", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке KV cache? Variant 599.", "response": "KV cache — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 3. Приклад 265.", "response": "for i in range(1, 4):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "What is overfitting? Answer concisely #581.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке temperature sampling? Variant 686.", "response": "temperature sampling — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши функцию Python `abs_val_238`, которая возвращает модуль n.", "response": "def abs_val_238(n):\n return abs(n)", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 6. Пример 280.", "response": "for i in range(1, 7):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Умножь 25 на 8.", "response": "200", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write a Python function named `add_150` that returns the sum of a and b.", "response": "def add_150(a, b):\n return a + b", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 13. Пример 119.", "response": "for i in range(1, 14):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Вычисли 12 - 3.", "response": "9", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое fine-tuning? (#154)", "response": "Дообучение уже обученной модели на новой задаче.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Одним реченням: що таке reinforcement learning? Variant 602.", "response": "reinforcement learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 33 + 33?", "response": "66", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним реченням: що таке supervised learning? Variant 320.", "response": "supervised learning — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is 8 + 24?", "response": "32", "language": "en", "domain": "mathematics"}
+{"instruction": "Умножь 10 на 4.", "response": "40", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое attention в трансформерах? (#880)", "response": "Механизм взвешивания релевантности токенов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 3. Пример 265.", "response": "for i in range(1, 4):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Обчисли 16 - 6.", "response": "10", "language": "uk", "domain": "mathematics"}
+{"instruction": "Solve for x: x + 22 = 49.", "response": "x = 27", "language": "en", "domain": "mathematics"}
+{"instruction": "Реши уравнение: x - 10 = 36.", "response": "x = 46", "language": "ru", "domain": "mathematics"}
+{"instruction": "Multiply 23 by 26.", "response": "598", "language": "en", "domain": "mathematics"}
+{"instruction": "What is an embedding? (#483)", "response": "A dense vector representation of text or tokens.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Solve for x: x + 13 = 46.", "response": "x = 33", "language": "en", "domain": "mathematics"}
+{"instruction": "Define precision in classification. (#636)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Define precision in classification. (#648)", "response": "Precision is the fraction of predicted positives that are correct.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 5. Пример 159.", "response": "for i in range(1, 6):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Обчисли 20 - 9.", "response": "11", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 12. Example id=70.", "response": "for i in range(1, 13):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Напиши функцию Python `sub_301`, которая возвращает a минус b.", "response": "def sub_301(a, b):\n return a - b", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши SQL для підрахунку рядків у `messages_7`.", "response": "SELECT COUNT(*) FROM messages_7;", "language": "uk", "domain": "programming"}
+{"instruction": "Что такое learning rate? (#655)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is layer norm? Variant 435.", "response": "layer norm is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "What is 31 + 39?", "response": "70", "language": "en", "domain": "mathematics"}
+{"instruction": "In one sentence, what is AdamW? Variant 456.", "response": "AdamW is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Яка столиця України? Answer concisely #556.", "response": "Київ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is dropout? (#786)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 4. Пример 218.", "response": "for i in range(1, 5):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Что такое машинное обучение? Answer concisely #428.", "response": "Это область ИИ, где модели учатся находить закономерности в данных.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Вычисли 9 - 4.", "response": "5", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое fine-tuning? (#130)", "response": "Дообучение уже обученной модели на новой задаче.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 3. Приклад 373.", "response": "for i in range(1, 4):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Скільки буде 36 + 14?", "response": "50", "language": "uk", "domain": "mathematics"}
+{"instruction": "Назви одну перевагу локальних LLM.", "response": "Приватність даних без хмарного API.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is 17 + 35?", "response": "52", "language": "en", "domain": "mathematics"}
+{"instruction": "Обчисли 17 - 7.", "response": "10", "language": "uk", "domain": "mathematics"}
+{"instruction": "Одним предложением: что такое distillation? Variant 190.", "response": "distillation — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Яка столиця України? Answer concisely #456.", "response": "Київ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is scheduler? Variant 417.", "response": "scheduler is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 1 + 35?", "response": "36", "language": "uk", "domain": "mathematics"}
+{"instruction": "Умножь 13 на 22.", "response": "286", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 95.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Одним предложением: что такое scheduler? Variant 517.", "response": "scheduler — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 3. Example id=217.", "response": "for i in range(1, 4):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Одним предложением: что такое unsupervised learning? Variant 781.", "response": "unsupervised learning — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 297.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Назви одну перевагу локальних LLM. Answer concisely #559.", "response": "Приватність даних без хмарного API.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is dropout? (#534)", "response": "A regularization method that randomly zeros activations during training.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Что такое attention в трансформерах? (#688)", "response": "Механизм взвешивания релевантности токенов.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для підрахунку рядків у `orders_5`.", "response": "SELECT COUNT(*) FROM orders_5;", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши функцію Python `first_266`, яка повертає перший елемент xs.", "response": "def first_266(xs):\n return xs[0]", "language": "uk", "domain": "programming"}
+{"instruction": "Скільки буде 10 + 8?", "response": "18", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is overfitting? Answer concisely #841.", "response": "Overfitting happens when a model memorizes training data and generalizes poorly.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 9. Example id=31.", "response": "for i in range(1, 10):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 378.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Compute 36 - 4.", "response": "32", "language": "en", "domain": "mathematics"}
+{"instruction": "Multiply 6 by 36.", "response": "216", "language": "en", "domain": "mathematics"}
+{"instruction": "Скільки буде 21 + 38?", "response": "59", "language": "uk", "domain": "mathematics"}
+{"instruction": "In one sentence, what is prompt engineering? Variant 408.", "response": "prompt engineering is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 4. Приклад 242.", "response": "for i in range(1, 5):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 26.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Одним реченням: що таке cross-entropy? Variant 593.", "response": "cross-entropy — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Write a Python function named `is_even_198` that returns True if n is even.", "response": "def is_even_198(n):\n return n % 2 == 0", "language": "en", "domain": "programming"}
+{"instruction": "In one sentence, what is KV cache? Variant 459.", "response": "KV cache is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Обчисли 19 - 8.", "response": "11", "language": "uk", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 227.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 84.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке distillation? Variant 50.", "response": "distillation — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Multiply 2 by 28.", "response": "56", "language": "en", "domain": "mathematics"}
+{"instruction": "Вычисли 14 - 7.", "response": "7", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 362.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Що таке машинне навчання? Answer concisely #214.", "response": "Галузь ШІ, де моделі вчаться на даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is perplexity? (#393)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Multiply 19 by 20.", "response": "380", "language": "en", "domain": "mathematics"}
+{"instruction": "What is 21 + 31?", "response": "52", "language": "en", "domain": "mathematics"}
+{"instruction": "Compute 13 - 1.", "response": "12", "language": "en", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 3. Example id=313.", "response": "for i in range(1, 4):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Write SQL to count rows in `messages_25`.", "response": "SELECT COUNT(*) FROM messages_25;", "language": "en", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 4. Пример 314.", "response": "for i in range(1, 5):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Write a Python function named `is_even_48` that returns True if n is even.", "response": "def is_even_48(n):\n return n % 2 == 0", "language": "en", "domain": "programming"}
+{"instruction": "Одним реченням: що таке data augmentation? Variant 332.", "response": "data augmentation — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Умножь 7 на 38.", "response": "266", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 346.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "What is perplexity? (#453)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Multiply 34 by 1.", "response": "34", "language": "en", "domain": "mathematics"}
+{"instruction": "Що таке accuracy? (#50)", "response": "Частка правильних передбачень серед усіх прикладів.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Умножь 18 на 36.", "response": "648", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое learning rate? (#403)", "response": "Шаг обновления весов при градиентном спуске.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Одним предложением: что такое prompt engineering? Variant 148.", "response": "prompt engineering — важный термин в современных ИИ-системах.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "What is tokenization? Answer concisely #327.", "response": "Tokenization splits text into units a language model can process.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 352.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 7. Приклад 365.", "response": "for i in range(1, 8):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 13. Приклад 263.", "response": "for i in range(1, 14):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Multiply 27 by 26.", "response": "702", "language": "en", "domain": "mathematics"}
+{"instruction": "Помнож 20 на 26.", "response": "520", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 12. Приклад 178.", "response": "for i in range(1, 13):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Скільки буде 31 + 18?", "response": "49", "language": "uk", "domain": "mathematics"}
+{"instruction": "Multiply 13 by 26.", "response": "338", "language": "en", "domain": "mathematics"}
+{"instruction": "Помнож 36 на 29.", "response": "1044", "language": "uk", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 10. Example id=104.", "response": "for i in range(1, 11):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Что такое полнота (recall)? (#637)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "What is machine learning? Answer concisely #720.", "response": "Machine learning is a field of AI that learns patterns from data.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Compute 20 - 10.", "response": "10", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши функцию Python `abs_val_163`, которая возвращает модуль n.", "response": "def abs_val_163(n):\n return abs(n)", "language": "ru", "domain": "programming"}
+{"instruction": "What is tokenization? Answer concisely #627.", "response": "Tokenization splits text into units a language model can process.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 195.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Что такое токенизация? Answer concisely #432.", "response": "Разбиение текста на токены для модели.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Multiply 27 by 3.", "response": "81", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 2. Пример 288.", "response": "for i in range(1, 3):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Умножь 32 на 21.", "response": "672", "language": "ru", "domain": "mathematics"}
+{"instruction": "In one sentence, what is data augmentation? Variant 792.", "response": "data augmentation is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Скільки буде 21 + 19?", "response": "40", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is 24 + 11?", "response": "35", "language": "en", "domain": "mathematics"}
+{"instruction": "Помнож 3 на 25.", "response": "75", "language": "uk", "domain": "mathematics"}
+{"instruction": "What is the capital of Ukraine? Answer concisely #642.", "response": "Kyiv.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Що таке токенізація тексту? Answer concisely #237.", "response": "Розбиття тексту на токени для мовної моделі.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Compute 11 - 10.", "response": "1", "language": "en", "domain": "mathematics"}
+{"instruction": "Сколько будет 35 + 6?", "response": "41", "language": "ru", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 364.", "response": "**", "language": "ru", "domain": "programming"}
+{"instruction": "Помнож 29 на 18.", "response": "522", "language": "uk", "domain": "mathematics"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 339.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Зачем нужен градиентный спуск?", "response": "Чтобы итеративно минимизировать функцию потерь.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Что такое машинное обучение? Answer concisely #48.", "response": "Это область ИИ, где модели учатся находить закономерности в данных.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "In one sentence, what is data augmentation? Variant 72.", "response": "data augmentation is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 2. Example id=120.", "response": "for i in range(1, 3):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 150.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 183.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Поясни градієнтний спуск одним реченням. Answer concisely #338.", "response": "Ітеративний метод мінімізації функції втрат.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши SQL для підрахунку рядків у `accounts_49`.", "response": "SELECT COUNT(*) FROM accounts_49;", "language": "uk", "domain": "programming"}
+{"instruction": "Напиши SQL для підрахунку рядків у `messages_3`.", "response": "SELECT COUNT(*) FROM messages_3;", "language": "uk", "domain": "programming"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 4. Example id=278.", "response": "for i in range(1, 5):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Return a Python one-liner that doubles each value in list xs. Case 27.", "response": "[x * 2 for x in xs]", "language": "en", "domain": "programming"}
+{"instruction": "Скільки буде 19 + 21?", "response": "40", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши SQL для подсчёта строк в `events_18`.", "response": "SELECT COUNT(*) FROM events_18;", "language": "ru", "domain": "programming"}
+{"instruction": "Одним реченням: що таке layer norm? Variant 875.", "response": "layer norm — важливе поняття в сучасних системах ШІ.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "What is tokenization? Answer concisely #307.", "response": "Tokenization splits text into units a language model can process.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Помнож 16 на 26.", "response": "416", "language": "uk", "domain": "mathematics"}
+{"instruction": "Solve for x: x + 6 = 15.", "response": "x = 9", "language": "en", "domain": "mathematics"}
+{"instruction": "What is perplexity? (#837)", "response": "An exponential of average negative log-likelihood; lower is better.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Compute 5 - 4.", "response": "1", "language": "en", "domain": "mathematics"}
+{"instruction": "Обчисли 28 - 22.", "response": "6", "language": "uk", "domain": "mathematics"}
+{"instruction": "Напиши SQL для вибору всіх рядків з таблиці `events_8`.", "response": "SELECT * FROM events_8;", "language": "uk", "domain": "programming"}
+{"instruction": "Обчисли 22 - 18.", "response": "4", "language": "uk", "domain": "mathematics"}
+{"instruction": "Що таке epoch? (#764)", "response": "Один повний прохід по тренувальному набору даних.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Compute 7 - 5.", "response": "2", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши SQL для подсчёта строк в `logs_24`.", "response": "SELECT COUNT(*) FROM logs_24;", "language": "ru", "domain": "programming"}
+{"instruction": "Помнож 1 на 2.", "response": "2", "language": "uk", "domain": "mathematics"}
+{"instruction": "Скільки буде 8 + 33?", "response": "41", "language": "uk", "domain": "mathematics"}
+{"instruction": "Что такое fine-tuning? (#298)", "response": "Дообучение уже обученной модели на новой задаче.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Реши уравнение: x - 9 = 32.", "response": "x = 41", "language": "ru", "domain": "mathematics"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 5. Example id=267.", "response": "for i in range(1, 6):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Сколько будет 4 + 13?", "response": "17", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, который печатает числа от 1 до 7. Пример 269.", "response": "for i in range(1, 8):\n print(i)", "language": "ru", "domain": "programming"}
+{"instruction": "Сколько будет 7 + 35?", "response": "42", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое fine-tuning? (#286)", "response": "Дообучение уже обученной модели на новой задаче.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Обчисли 32 - 17.", "response": "15", "language": "uk", "domain": "mathematics"}
+{"instruction": "In one sentence, what is cross-entropy? Variant 93.", "response": "cross-entropy is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Обчисли 34 - 33.", "response": "1", "language": "uk", "domain": "mathematics"}
+{"instruction": "Що таке inference? (#143)", "response": "Запуск моделі для отримання відповіді без оновлення ваг.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 17 + 8?", "response": "25", "language": "ru", "domain": "mathematics"}
+{"instruction": "Что такое fine-tuning? (#730)", "response": "Дообучение уже обученной модели на новой задаче.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Сколько будет 7 + 9?", "response": "16", "language": "ru", "domain": "mathematics"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 7. Приклад 65.", "response": "for i in range(1, 8):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "Name one primary color. Answer concisely #343.", "response": "Red (also blue or yellow).", "language": "en", "domain": "general_knowledge"}
+{"instruction": "If the provided context has no answer, what should you reply?", "response": "Say that the information is not available in the provided context.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Обчисли 39 - 13.", "response": "26", "language": "uk", "domain": "mathematics"}
+{"instruction": "In one sentence, what is prompt engineering? Variant 468.", "response": "prompt engineering is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "Что такое полнота (recall)? (#445)", "response": "Доля реально положительных примеров, которые модель нашла.", "language": "ru", "domain": "general_knowledge"}
+{"instruction": "Write a Python for-loop that prints numbers from 1 to 5. Example id=183.", "response": "for i in range(1, 6):\n print(i)", "language": "en", "domain": "programming"}
+{"instruction": "Назви одну перевагу локальних LLM. Answer concisely #619.", "response": "Приватність даних без хмарного API.", "language": "uk", "domain": "general_knowledge"}
+{"instruction": "Напиши цикл for на Python, який друкує числа від 1 до 13. Приклад 371.", "response": "for i in range(1, 14):\n print(i)", "language": "uk", "domain": "programming"}
+{"instruction": "What is 24 + 9?", "response": "33", "language": "en", "domain": "mathematics"}
+{"instruction": "Напиши функцию Python `is_odd_304`, которая True если n нечётное.", "response": "def is_odd_304(n):\n return n % 2 == 1", "language": "ru", "domain": "programming"}
+{"instruction": "In one sentence, what is early stopping? Variant 471.", "response": "early stopping is an important concept in modern AI systems.", "language": "en", "domain": "general_knowledge"}
+{"instruction": "What is 10 + 39?", "response": "49", "language": "en", "domain": "mathematics"}
+{"instruction": "Какой оператор возведения в степень в Python? Вопрос 307.", "response": "**", "language": "ru", "domain": "programming"}
